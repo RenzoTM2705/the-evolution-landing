@@ -16,8 +16,20 @@ export function StaticNoise({ className = '', opacity = 1 }: { className?: strin
     const image = ctx.createImageData(w, h)
     let raf = 0
     let last = 0
+    let visible = true
+
+    // Only animate while on screen (it is also used inside the chapters).
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? true
+      if (visible && !raf) raf = requestAnimationFrame(draw)
+    })
+    io.observe(canvas)
 
     const draw = (time: number) => {
+      if (!visible) {
+        raf = 0
+        return
+      }
       raf = requestAnimationFrame(draw)
       if (time - last < 1000 / 24) return
       last = time
@@ -30,7 +42,10 @@ export function StaticNoise({ className = '', opacity = 1 }: { className?: strin
       ctx.putImageData(image, 0, 0)
     }
     raf = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   return (

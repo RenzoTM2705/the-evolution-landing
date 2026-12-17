@@ -16,3 +16,6 @@ export const MOTION_QUERIES = {
 } as const
 
 export { gsap, ScrollTrigger, useGSAP }
+
+// Dev-only handle for the test matrix (ScrollTrigger count after Replay / language change).
+if (import.meta.env.DEV) (window as Window & { __scrollTrigger?: typeof ScrollTrigger }).__scrollTrigger = ScrollTrigger

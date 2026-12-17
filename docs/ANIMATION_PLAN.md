@@ -78,3 +78,15 @@
 | Cambio EN↔ES a mitad de página | `refresh` sin desalineación de pins |
 | Resize y rotación | Pins recalculados (`invalidateOnRefresh`) |
 | Replay intro desde el final de la página | Intro completa y vuelta al hero sin triggers duplicados (`ScrollTrigger.getAll().length` estable) |
+
+## 7. Implementación (Phase 4)
+| Capítulo | Componente | Escritorio | Tablet | Móvil / movimiento reducido |
+|---|---|---|---|---|
+| El origen | `HorizontalChronology` | Pin + pista horizontal (1.ª cronología); el foco por teclado desplaza la pista | Lista vertical | Lista vertical |
+| Las máquinas | `ComponentAssembly` | Pin: válvula → transistor → CI → microprocesador | Igual | Cuadrícula estática 2×2 |
+| La revolución digital | `CrtSequence` | Pin: monitor con estática entre estados; botones de año saltan dentro del pin | Igual | Oculto (los hitos siguen en la cronología) |
+| El mundo conectado | `ConnectedNetwork` | Nodos y líneas con scrub, sin pin | Igual | Igual con movimiento; red completa con movimiento reducido |
+| La era de la inteligencia | `IntelligenceNetwork` | Pin + NeuralField WebGL (calidad alta) | SVG estático salvo calidad alta | SVG estático |
+| ¿Qué viene después? | `Closing` | Ejes a `wdth 150 / wght 150`, horizonte que se extiende, «Repetir intro» | Igual | Estático |
+
+Global (`chapterMotion.ts`): ejes tipográficos de cada título interpolados desde la era anterior, años grandes que se abren, fotografías reveladas con `clip-path`, salida del hero.
