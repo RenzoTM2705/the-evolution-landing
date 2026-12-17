@@ -62,7 +62,8 @@
     width: max-content;
     margin-left: 0;
     padding-left: 3rem;
-    padding-right: 30vw;
+    /* Lets the last entry travel to the centre of the viewport before the pin ends. */
+    padding-right: calc(50vw - 12rem);
   }
   .horizontal-chronology li {
     width: 24rem;

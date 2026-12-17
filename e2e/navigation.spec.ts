@@ -63,3 +63,54 @@ test('no console errors while scrolling the whole page', async ({ page }) => {
   }
   expect(errors).toEqual([])
 })
+
+test('the rail fill reaches each chapter dot exactly when that chapter becomes active', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The rail is a desktop control.')
+  await openMain(page)
+  const ids = ['origin', 'machines', 'digital', 'connected', 'intelligence', 'next']
+  // Jumps in both directions, including long ones across several pins.
+  for (const i of [5, 0, 3, 1, 4, 2]) {
+    await page.evaluate((id) => {
+      const el = document.getElementById(id)!
+      window.scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight / 2 + 20)
+    }, ids[i]!)
+    await expect
+      .poll(() =>
+        page.evaluate((index) => {
+          const rail = document.querySelector('[data-dot]')!.closest('nav')!
+          const fill = rail.querySelectorAll('span[aria-hidden]')[1]!.getBoundingClientRect()
+          const dot = rail.querySelectorAll('[data-dot]')[index]!.getBoundingClientRect()
+          const active = rail.querySelector('[aria-current="location"]')?.getAttribute('aria-label') ?? ''
+          // 20 px into a chapter thousands of pixels long: the fill sits on the dot (±2 px).
+          return { onDot: Math.abs(fill.bottom - (dot.top + dot.height / 2)) <= 2, active: active.includes(String(index + 1)) }
+        }, i),
+      )
+      .toEqual({ onDot: true, active: true })
+  }
+})
+
+test('scroll reveals are complete once their element is centred', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Checked on desktop, where every reveal is scrubbed.')
+  await openMain(page)
+  const centre = (selector: string, index: number) =>
+    page.evaluate(
+      ({ selector, index }) => {
+        const el = document.querySelectorAll<HTMLElement>(selector)[index]!
+        const r = el.getBoundingClientRect()
+        window.scrollTo(0, r.top + scrollY + r.height / 2 - innerHeight / 2)
+      },
+      { selector, index },
+    )
+  const widths = ['55', '75', '100', '115', '130', '150']
+  for (let i = 0; i < widths.length; i++) {
+    await centre('section[data-chapter] h2', i)
+    await expect
+      .poll(() => page.locator('section[data-chapter] h2').nth(i).evaluate((h) => getComputedStyle(h).getPropertyValue('--display-wdth').trim()))
+      .toBe(widths[i])
+  }
+  const pictures = await page.locator('[data-exhibit] picture').count()
+  for (let i = 0; i < pictures; i++) {
+    await centre('[data-exhibit] picture', i)
+    await expect.poll(() => page.locator('[data-exhibit] picture').nth(i).evaluate((p) => p.style.clipPath)).toMatch(/inset\(0px 0px 0%\)|^$/)
+  }
+})

@@ -19,6 +19,9 @@
 - Gestor de paquetes: pnpm.
 
 ## Errores resueltos relevantes
+- ScrollTrigger recalcula en orden de creación: un disparador creado antes que un pin situado encima ignora su altura (hasta 10 600 px de desfase). Siempre `ScrollTrigger.sort()` antes de `refresh()` y recalcular al cambiar la altura de la página (fuentes, idioma).
+- Títulos y años que cambian de ejes al hacer scroll alteran su altura y empujan el contenido: reservar su caja con copias invisibles en los ejes inicial y final.
+- Raíl y capítulo activo: usar un listener de scroll (en el siguiente fotograma), no un rango de ScrollTrigger medido antes de que existan los pins.
 - Imágenes con `w-auto` + `width/height`: alto 0 hasta cargar. Usar `aspect-ratio` explícito.
 - Un `vite preview` que quede abierto en el puerto 4183 hace que Playwright pruebe una build antigua: `reuseExistingServer: false`.
 - Britannica devuelve 403 a peticiones automáticas: usar CHM, MacTutor, Nobel, arXiv o comunicados oficiales como fuente verificable.

@@ -147,13 +147,10 @@ function LiveNetwork() {
           </span>
         ))}
       </div>
-      <p aria-hidden="true" className="grid min-h-[4.5rem] justify-items-center gap-1 text-center">
-        {milestone && (
-          <>
-            <span className="tabular text-step-1 text-accent">{pick(milestone.year)}</span>
-            <span className="text-step-1 text-ink">{pick(milestone.title)}</span>
-          </>
-        )}
+      {/* Fixed height: the line changes while pinned and must never move what follows. */}
+      <p aria-hidden="true" className="grid h-32 content-start justify-items-center gap-1 overflow-hidden text-center">
+        <span className="tabular text-step-1 text-accent">{milestone ? pick(milestone.year) : '\u00a0'}</span>
+        <span className="measure text-step-1 text-ink">{milestone ? pick(milestone.title) : '\u00a0'}</span>
       </p>
       <Caption />
     </figure>

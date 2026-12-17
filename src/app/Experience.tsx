@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { setupChapterMotion } from '../animation/chapterMotion'
 import { setupEraTransitions } from '../animation/eraTransitions'
-import { gsap, useScrollMotion } from '../animation/gsap'
+import { gsap, ScrollTrigger, useScrollMotion } from '../animation/gsap'
 import { MotionReadyContext } from '../animation/motionReady'
 import { ERAS, eraVars } from '../data/eras'
 import { CHAPTERS } from '../data/chapters'
@@ -52,6 +52,32 @@ export function Experience() {
       setupEraTransitions(sections, 'next')
       // Chapter-specific pins are created first by the chapters themselves (child effects run first).
       setupChapterMotion(sections, 'next')
+      // Every pin now exists. Triggers are refreshed in creation order and only see
+      // the spacing of pins refreshed before them, so sort them top to bottom first;
+      // otherwise reveals below a pin finish thousands of pixels too early.
+      const remeasure = () => {
+        ScrollTrigger.sort()
+        ScrollTrigger.refresh()
+      }
+      remeasure()
+
+      // Keep every start/end in place when the page height changes later (web fonts,
+      // language switch, lazy content): stale positions make reveals finish off screen.
+      let timer = 0
+      let lastHeight = document.body.scrollHeight
+      const observer = new ResizeObserver(() => {
+        const height = document.body.scrollHeight
+        if (Math.abs(height - lastHeight) < 2) return
+        lastHeight = height
+        window.clearTimeout(timer)
+        timer = window.setTimeout(remeasure, 150)
+      })
+      observer.observe(document.body)
+      void document.fonts?.ready.then(remeasure)
+      return () => {
+        observer.disconnect()
+        window.clearTimeout(timer)
+      }
     },
     { scope: mainRef, dependencies: [locale], revertOnUpdate: true },
   )

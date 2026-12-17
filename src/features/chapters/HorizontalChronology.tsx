@@ -45,7 +45,7 @@ export function HorizontalChronology({ milestones, label }: { milestones: Milest
             {
               opacity: 1,
               ease: 'none',
-              scrollTrigger: { trigger: entry, containerAnimation: move, start: 'left 85%', end: 'left 55%', scrub: true },
+              scrollTrigger: { trigger: entry, containerAnimation: move, start: 'left 90%', end: 'center center', scrub: true },
             },
           )
         }
