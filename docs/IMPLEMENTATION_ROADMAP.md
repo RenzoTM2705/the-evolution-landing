@@ -48,7 +48,7 @@ Rama: `feat/fase-5-optimizacion`
 - (Con aprobación) Playwright para e2e de intro, replay y navegación.
 - **Objetivos**: LCP < 2.5 s (hero tras intro vista), CLS < 0.05, JS inicial < 200 kB gzip (sin three), INP < 200 ms, Lighthouse Accesibilidad ≥ 95.
 
-## PHASE 6 — Final QA & Delivery
+## PHASE 6 — Final QA & Delivery ✅ QA (publicación pendiente de autorización)
 Rama: `feat/fase-6-entrega` → merge a develop → (con autorización) a `main`.
 - Checklist QUALITY_CHECKLIST + SEO_LAUNCH_CHECKLIST; README con instalación, ejecución y despliegue; documentación final de recursos.
 - **Deploy a Vercel y push a GitHub solo con autorización explícita.**

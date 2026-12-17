@@ -36,13 +36,14 @@
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 5 completada, pendiente de aprobación (Phases 0–4 aprobadas).
+- Fase: Phase 6 QA completada; GitHub y Vercel pendientes de autorización (Phases 0–5 aprobadas).
 - Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
 - Hecho en Phase 2: intro cinematográfica (preloader, habitación Three.js con TV CC0, estática por shader, cámara, marcador del timelapse, empalme con el hero), audio sintetizado, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog.
 - Hecho en Phase 3: 68 hitos EN/ES verificados, 14 piezas destacadas, 6 imágenes PD/CC0 (AVIF/WebP), créditos en el cierre.
 - Hecho en Phase 4: un momento orquestado por capítulo (cronología horizontal, ensamblaje de componentes, monitor CRT, red conectada, NeuralField WebGL, cierre con Replay), ejes tipográficos con scroll, revelado de imágenes y salida del hero. 44 ScrollTriggers en escritorio, estables tras Replay y cambio de idioma.
 - Hecho en Phase 5: suite Playwright en 5 perfiles (`pnpm run test:e2e`), axe sin violaciones WCAG A/AA, LCP 1,6–1,7 s (CPU 4× + 4G), CLS 0, JS inicial 145 kB gzip, cambio de idioma 16 ms.
-- Próximo: Phase 6 — Final QA & Delivery (tras aprobación; deploy y push solo con autorización explícita). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
+- Hecho en Phase 6: metadatos y OG, robots/sitemap en build, 404 propia, `vercel.json` con CSP/HSTS/caché (replicado en `vite preview`), CI de GitHub.
+- Próximo: publicar en GitHub y desplegar en Vercel solo con autorización explícita. Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento

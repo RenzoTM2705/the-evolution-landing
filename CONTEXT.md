@@ -70,6 +70,8 @@ Ninguna. Sitio estático sin secretos.
 | Coreografía de scroll montada tras el primer fotograma (`MotionReadyContext`, `useScrollMotion`) | Crear ~45 ScrollTriggers fuerza layout de toda la página; fuera de la ruta crítica el LCP baja de 2,0 a 1,3 s (CPU 4×) | 2026-12-17, Phase 5 |
 | Imágenes de archivo con `aspect-ratio` explícito | Sin él medían 0 px hasta cargar: CLS y posiciones de pins/saltos erróneas | 2026-12-17, Phase 5 |
 | Playwright como suite e2e; el proyecto `solo` (métricas e intro completa) corre al final y con GPU | La contención de CPU distorsiona las métricas; SwiftShader se bloquea con la intro completa | 2026-12-17, Phase 5 |
+| CSP estricta (`script-src 'self'`) en `vercel.json`, replicada en `vite preview` | Las pruebas e2e corren bajo la misma política que producción | 2026-12-17, Phase 6 |
+| URL pública desde `SITE_URL` o `VERCEL_PROJECT_PRODUCTION_URL` en build | Canonical, OG y sitemap absolutos sin codificar un dominio | 2026-12-17, Phase 6 |
 | Hitos destacados (`featured`) como piezas grandes; el resto agrupado en cronologías `<ol>` | Ritmo editorial sin tarjetas; la cronología es una secuencia real | 2026-12-17, Phase 3 |
 
 ## Requisitos no funcionales

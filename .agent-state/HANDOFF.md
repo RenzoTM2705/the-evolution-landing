@@ -2,52 +2,40 @@
 
 ## Objetivo de la transferencia
 
-Permitir que cualquier sesión continúe con PHASE 4 una vez aprobada la PHASE 3.
+Permitir que cualquier sesión publique el proyecto (GitHub + Vercel) o continúe su mantenimiento.
 
 ## Estado real del proyecto
 
-Phases 0–3 en `develop`. App React + Vite funcionando con intro cinematográfica completa (salvo el video definitivo, sustituido por un marcador identificado). Sin remoto Git, sin despliegue.
+Phases 0–5 aprobadas; Phase 6 (QA final) completada en `develop`, pendiente de aprobación. **Sin remoto Git y sin despliegue**: ambos requieren autorización explícita del propietario. `main` solo tiene el commit inicial.
 
 ## Cambios realizados
 
-- Phase 1: sistema de diseño, i18n, navegación, timeline, hero y esqueleto de capítulos.
-- Phase 2: intro (ver `.agent-state/CURRENT_TASK.md`).
-- Phase 3: contenido editorial completo (68 hitos EN/ES), imágenes PD/CC0, créditos.
+- Phases 1–3: base, intro cinematográfica (Three.js, audio sintetizado), contenido editorial (68 hitos EN/ES, 6 imágenes PD/CC0).
+- Phase 4: momento orquestado por capítulo (ver `docs/ANIMATION_PLAN.md` §7).
+- Phase 5: Playwright (5 perfiles + `solo`), rendimiento (LCP 1,6–1,8 s con CPU 4× + 4G), accesibilidad (axe sin violaciones).
+- Corrección posterior: raíl sincronizado por tramos y animaciones que terminan con el elemento centrado.
+- Phase 6: metadatos Open Graph/Twitter, imagen para compartir, `robots.txt`/`sitemap.xml` generados en build (`SITE_URL` o dominio de Vercel), 404 propia, `vercel.json` (CSP, HSTS, caché), CI de GitHub, README de despliegue.
 
 ## Decisiones técnicas
 
-Ver `CONTEXT.md` → «Decisiones técnicas» (Phase 2 añade 5 filas).
+Ver `CONTEXT.md` → «Decisiones técnicas».
 
 ## Problemas conocidos
 
-- El chunk de la intro pesa ~161 kB gzip (Three.js); Vite avisa de chunk > 500 kB sin comprimir. Aceptado: solo se descarga si la intro se reproduce.
-- `prefers-reduced-motion` y el audio audible no se han probado de forma automática.
-- Página de ~24 000 px de alto en escritorio: Phase 4 debe medir el rendimiento de las transiciones con este contenido.
-- La imagen del perceptrón es blanca de alto contraste sobre fondo oscuro: valorar un tratamiento en Phase 4.
-- Ajustar `SCREEN` en `IntroScene.ts` si se cambia el modelo de TV.
+- **El video del timelapse no está**: la intro muestra el marcador «El video definitivo aún no está en el proyecto». Visible en producción si se despliega así.
+- Sin prueba con lector de pantalla real (NVDA) ni en móvil físico.
+- Picos de ~13 ms por paso de scroll en transiciones de era (variables en `:root`); revisar en dispositivo real.
+- La intro completa bloquea el WebGL por software (SwiftShader) en headless; las pruebas usan GPU.
+- Vercel usará la versión de pnpm compatible con `lockfileVersion: '9.0'`; verificar la primera build.
 
 ## Pruebas ejecutadas y resultados
 
-- `pnpm run typecheck`, `pnpm run lint` (0 avisos), `pnpm run build` OK.
-- Navegador: intro completa a 1280×800 y 375×812, Esc/Skip, Replay desde mitad de página, recarga sin intro (sessionStorage), fallback sin WebGL, foco al hero al terminar, scroll bloqueado durante la intro.
+Ver `.agent-state/QA_REPORT.md`. `pnpm test:e2e`, lint, typecheck y build en verde; 86/86 enlaces externos responden 200; `pnpm audit` sin vulnerabilidades; sin secretos en el repo ni en `dist/`.
 
-## Próxima acción concreta
+## Próxima acción
 
-Crear `feat/fase-4-animacion` desde `develop` tras la aprobación del propietario.
+Con autorización: crear el repositorio en GitHub (cuenta del propietario), hacer push de `main` y `develop`, crear el proyecto en Vercel, desplegar y verificar en producción (cabeceras, 404, OG, robots/sitemap, intro).
 
-## Restricciones para el siguiente agente
+## Restricciones
 
-- Ramas y commits en español; sin trailers de co-autoría de IA.
-- Sin push ni deploy sin autorización explícita.
-- No inventar historia ni recursos (ver `docs/HISTORY_RESEARCH.md`, `docs/ASSET_SOURCES.md`).
-
-## Contexto mínimo a leer
-
-- `AGENTS.md`, `.agent-state/CURRENT_TASK.md`, `CONTEXT.md`, `MEMORY.md`
-- `docs/IMPLEMENTATION_ROADMAP.md`, `docs/ANIMATION_PLAN.md`, `docs/HISTORY_RESEARCH.md`
-
-## Firma
-
-- Fecha: 2026-12-16
-- Transferido por: Claude Code (Claude Opus 5.5)
-- Recibido por: —
+Ver `AGENTS.md`: commits y ramas en español, sin atribución a IA, push y deploy solo con autorización.
