@@ -36,7 +36,7 @@ Máquina de estados de la intro: `PRELOADING → INTRO_PLAYING → INTRO_COMPLET
 - Estado vivo en `.agent-state/`.
 
 ## Estructura de carpetas
-Ver [docs/TECHNICAL_ARCHITECTURE.md §2](docs/TECHNICAL_ARCHITECTURE.md#2-estructura-de-carpetas). Aún no existe código (Phase 0).
+Ver [docs/TECHNICAL_ARCHITECTURE.md §2](docs/TECHNICAL_ARCHITECTURE.md#2-estructura-de-carpetas). Implementado en Phase 1: `app/`, `features/{hero,chapters,navigation}`, `components/`, `animation/`, `data/`, `i18n/`, `a11y/`, `styles/`. Pendiente: `features/{preloader,intro,credits}`, `three/`, `audio/` (Phase 2+).
 
 ## Integraciones y variables de entorno
 Ninguna. Sitio estático sin secretos.
@@ -51,6 +51,11 @@ Ninguna. Sitio estático sin secretos.
 | Tipografía variable Anybody + Newsreader (OFL) | Idea rectora «la tipografía evoluciona» (ejes por era) | 2026-12-16, Phase 0 (skill frontend-design) |
 | Audio arranca silenciado; unlock por gesto | Políticas de autoplay de los navegadores | 2026-12-16, Phase 0 |
 | Despliegue previsto en Vercel | Preferencia del propietario | 2026-12-16, Phase 0 |
+| Dependencias con versión exacta en package.json | Reproducibilidad; el lockfile se versiona | 2026-12-16, Phase 1 |
+| El hero usa la paleta «next» (monocroma) y la historia arranca en sepia | Empalma con el último fotograma del timelapse; el final enlaza con el principio | 2026-12-16, Phase 1 |
+| Capítulo activo calculado por posición en cada update de ScrollTrigger | Correcto tras saltos directos, scroll rápido e inverso | 2026-12-16, Phase 1 |
+| Menú compacto («Menú») por debajo de 1024 px | Los seis controles no caben en una línea en tablet/móvil | 2026-12-16, Phase 1 |
+| Contextos React en archivos `*Context.ts` separados de los providers | Fast Refresh (regla only-export-components) | 2026-12-16, Phase 1 |
 
 ## Requisitos no funcionales
 - Responsive: móvil, tablet y escritorio, con variantes de animación por `gsap.matchMedia`.

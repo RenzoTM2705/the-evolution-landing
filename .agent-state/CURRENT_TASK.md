@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 0 — Discovery & Planning: planificación técnica y creativa de THE EVOLUTION, sin implementar la aplicación.
+PHASE 1 — Foundation & Design System (completada, pendiente de aprobación). Fase anterior: Phase 0 aprobada.
 
 ## Estado
 
@@ -21,8 +21,9 @@ PHASE 0 — Discovery & Planning: planificación técnica y creativa de THE EVOL
 
 ## Trabajo pendiente
 
-- [ ] Aprobación de Phase 0.
-- [ ] Phase 1 — Foundation & Design System.
+- [x] Phase 1: base, tokens, i18n, GSAP+Lenis, menú, timeline, hero y 6 capítulos (typecheck, lint y build OK; probado en 375/768/1280/1440 px).
+- [ ] Aprobación de Phase 1.
+- [ ] Phase 2 — Cinematic Intro (rama `feat/fase-2-intro`).
 
 ## Archivos afectados
 
@@ -33,7 +34,7 @@ PHASE 0 — Discovery & Planning: planificación técnica y creativa de THE EVOL
 
 ## Próxima acción
 
-Tras la aprobación: crear `feat/phase-1-foundation` desde `develop` y ejecutar el scaffold (ver `docs/IMPLEMENTATION_ROADMAP.md`).
+Tras la aprobación: crear `feat/fase-2-intro` desde `develop`. Pendiente sin probar: modo prefers-reduced-motion emulado y número de ScrollTriggers tras cambiar de idioma.
 
 ## Bloqueos y decisiones pendientes
 

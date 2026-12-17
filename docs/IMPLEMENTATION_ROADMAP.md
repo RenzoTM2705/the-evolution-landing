@@ -1,13 +1,13 @@
 # IMPLEMENTATION_ROADMAP.md
 
 > Cada fase termina con: resumen, archivos, decisiones, pruebas, problemas, pendientes, evidencia visual y **solicitud de aprobación**. No se avanza sin autorización explícita.
-> Git: rama por fase desde `develop` (`feat/phase-N-…`), Conventional Commits en inglés, merge `--no-ff` a develop. `main` no se toca hasta la versión final. Sin push, deploy ni co‑autoría de Claude.
+> Git: rama por fase desde `develop` (`feat/fase-N-…`), Conventional Commits con descripción en español (desde Phase 1), merge `--no-ff` a develop. `main` no se toca hasta la versión final. Sin push, deploy ni co‑autoría de Claude.
 
 ## PHASE 0 — Discovery & Planning ✅ (pendiente de aprobación)
 Entregables: PROJECT_BRIEF, TECHNICAL_ARCHITECTURE, DESIGN_SYSTEM, ANIMATION_PLAN, INTRO_STORYBOARD, HISTORY_RESEARCH, ASSET_SOURCES y este roadmap.
 
 ## PHASE 1 — Foundation & Design System
-Rama: `feat/phase-1-foundation`
+Rama: `feat/fase-1-base`
 - Scaffold Vite + React + TS (plantilla `react-ts`), pnpm, scripts `dev`, `build`, `preview`, `lint`, `typecheck`.
 - Tailwind v4 con `@tailwindcss/vite`; `theme.css` con `@theme` y `@property`.
 - Fuentes autoalojadas (Anybody y Newsreader), `font-display: swap` y subset latin.
@@ -18,7 +18,7 @@ Rama: `feat/phase-1-foundation`
 - **Aceptación**: `pnpm build`, `pnpm lint` y `pnpm typecheck` sin errores; layout responsive en 375, 768, 1280 y 1920 px; navegación por teclado del menú; captura por breakpoint.
 
 ## PHASE 2 — Cinematic Intro
-Rama: `feat/phase-2-intro`
+Rama: `feat/fase-2-intro`
 - Descarga (con aprobación) y optimización del modelo TV y la textura de pared → `public/`.
 - `IntroProvider` (reducer + sessionStorage + watchdog), `Preloader`.
 - `IntroScene` (habitación, luz, estática por shader, polvo, dolly-in, paso por la pantalla).
@@ -28,19 +28,19 @@ Rama: `feat/phase-2-intro`
 - **Aceptación**: primera visita reproduce; recarga no reproduce; Replay reproduce y restaura; Skip funciona con ratón y `Esc`; sin WebGL o sin video se llega al hero; ningún bloqueo (probado bloqueando el video en DevTools); `renderer.info.memory` vuelve a 0 tras `dispose`.
 
 ## PHASE 3 — Editorial Experience
-Rama: `feat/phase-3-editorial`
+Rama: `feat/fase-3-editorial`
 - Confirmar los ⚠️ de HISTORY_RESEARCH; redactar textos EN/ES (≤ 60 palabras por hito).
 - Descargar y optimizar imágenes aprobadas (AVIF/WebP, 3 anchos); `data/milestones.ts` y `data/assets.ts`.
 - Hero + 6 capítulos con contenido, cronologías y créditos.
 - **Aceptación**: cada hito enlaza a su fuente; cada imagen tiene alt y crédito; selector EN/ES completo; sin rutas inexistentes.
 
 ## PHASE 4 — Advanced Motion Design
-Rama: `feat/phase-4-motion`
+Rama: `feat/fase-4-animacion`
 - Momentos orquestados de cada capítulo (ver [ANIMATION_PLAN.md](ANIMATION_PLAN.md)), NeuralField, ejes tipográficos por scroll y variantes `matchMedia`.
 - **Aceptación**: matriz de pruebas de ANIMATION_PLAN §6; número de ScrollTriggers estable tras Replay y cambio de idioma; 60 fps en escritorio de referencia (perfil de Chrome DevTools).
 
 ## PHASE 5 — Optimization & Responsiveness
-Rama: `feat/phase-5-optimization`
+Rama: `feat/fase-5-optimizacion`
 - Compresión final del video (ffmpeg AV1/VP9/H.264), imágenes y audio.
 - Code splitting por capítulo; Lighthouse; auditoría de memoria WebGL.
 - Revisión en Chrome, Firefox, Safari (WebKit vía Playwright) y móvil real si está disponible.
@@ -49,7 +49,7 @@ Rama: `feat/phase-5-optimization`
 - **Objetivos**: LCP < 2.5 s (hero tras intro vista), CLS < 0.05, JS inicial < 200 kB gzip (sin three), INP < 200 ms, Lighthouse Accesibilidad ≥ 95.
 
 ## PHASE 6 — Final QA & Delivery
-Rama: `feat/phase-6-release` → merge a develop → (con autorización) a `main`.
+Rama: `feat/fase-6-entrega` → merge a develop → (con autorización) a `main`.
 - Checklist QUALITY_CHECKLIST + SEO_LAUNCH_CHECKLIST; README con instalación, ejecución y despliegue; documentación final de recursos.
 - **Deploy a Vercel y push a GitHub solo con autorización explícita.**
 

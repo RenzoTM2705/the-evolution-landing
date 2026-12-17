@@ -1,0 +1,49 @@
+import { useRef, useState, type RefObject } from 'react'
+import { ScrollTrigger, useGSAP } from '../../animation/gsap'
+
+/**
+ * Tracks which chapter crosses the middle of the viewport.
+ * Returns the section id, or null above the first chapter (hero).
+ *
+ * The active chapter is derived from the scroll position on every update
+ * (not from enter/leave events), so it stays correct after direct jumps,
+ * fast scrolling, reverse scrolling and below the last chapter (closing).
+ */
+export function useActiveChapter(scope: RefObject<HTMLElement | null>, selector = '[data-chapter]') {
+  const [active, setActive] = useState<string | null>(null)
+  const current = useRef<string | null>(null)
+
+  useGSAP(
+    () => {
+      const sections = Array.from(scope.current?.querySelectorAll<HTMLElement>(selector) ?? [])
+      if (sections.length === 0) return
+
+      const update = () => {
+        const middle = window.innerHeight / 2
+        let next: string | null = null
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= middle) next = section.id
+          else break
+        }
+        if (next !== current.current) {
+          current.current = next
+          setActive(next)
+        }
+      }
+
+      ScrollTrigger.create({
+        trigger: sections[0],
+        start: 'top bottom',
+        endTrigger: document.documentElement,
+        end: 'bottom bottom',
+        onUpdate: update,
+        onRefresh: update,
+        onLeaveBack: update,
+      })
+      update()
+    },
+    { scope },
+  )
+
+  return active
+}

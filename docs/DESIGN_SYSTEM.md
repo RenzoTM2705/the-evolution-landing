@@ -124,7 +124,13 @@ Configuración CSS-first (sin `tailwind.config.js`), en `src/styles/theme.css`:
 ```
 Las paletas de cada era se definen como objetos en `src/data/eras.ts` (fuente única) y se aplican mediante GSAP sobre `document.documentElement`.
 
-## 10. Accesibilidad visual
+## 10. Ajustes aplicados en Phase 1
+- **Tamaño de titulares por anchura**: `.display-fit` reduce el cuerpo en proporción inversa al eje `wdth` (`clamp(2.5rem, 10.5vw × 100 / wdth, 11rem)`), para que palabras largas como INTELLIGENCE quepan en el viewport en las eras más anchas.
+- **Hero monocromo**: el hero usa la paleta de WHAT COMES NEXT (empalme con el timelapse) y la transición a sepia ocurre al entrar en THE ORIGIN.
+- **Menú**: controles en línea desde `lg` (1024 px); por debajo, un botón «Menú» abre el índice de capítulos junto con los controles.
+- **Huecos de imagen**: recuadro punteado con el nombre del recurso previsto («Imagen pendiente: …») hasta la integración en Phase 3.
+
+## 11. Accesibilidad visual
 - Foco visible: anillo de 2 px `--accent` con separación de 3 px, en todas las eras.
 - Ningún texto sobre video o imagen sin velo que garantice ≥ 4.5:1.
 - El estado activo del menú y de la línea temporal no depende solo del color (subrayado + `aria-current`).

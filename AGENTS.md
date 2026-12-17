@@ -37,7 +37,8 @@ Actúa como un agente de desarrollo frontend, backend y producto. Ayuda a constr
 - No inventar fechas, inventores, citas ni estadísticas: todo hito debe figurar en `docs/HISTORY_RESEARCH.md` con fuente.
 - No integrar recursos que no figuren en `docs/ASSET_SOURCES.md` con licencia verificada; no afirmar que un recurso está integrado si no existe en el repo.
 - No sustituir el video del timelapse por una animación improvisada: usar el placeholder identificado.
-- Git: rama por tarea desde `develop` (`feat/…`, `fix/…`, `doc/…`), merge `--no-ff` a `develop`; `main` intacta hasta la versión final. Conventional Commits en inglés.
+- Git: rama por tarea desde `develop` (`feat/…`, `fix/…`, `doc/…`), merge `--no-ff` a `develop`; `main` intacta hasta la versión final.
+- **Idioma de Git (desde Phase 1): ramas y commits en español.** Se mantienen los prefijos convencionales (`feat:`, `fix:`, `docs:`, `chore:`; ramas `feat/`, `fix/`, `doc/`) y la descripción va en español. Ej.: rama `feat/fase-1-base`, commit `feat: añade tokens de color por era`.
 - **Sin trailers `Co-Authored-By` ni atribución a asistentes de IA** en commits o PRs.
 - Push a GitHub y despliegue solo con autorización explícita.
 
@@ -93,7 +94,7 @@ Si el proyecto usa pnpm o yarn, usa el comando equivalente definido por su lockf
 - En backend, valida y autoriza en servidor siempre; el frontend es solo UX. Nunca confíes en datos que vienen del cliente.
 
 ## Git
-- Commits: Conventional Commits en inglés, por ejemplo `feat: add contact form`, `fix: handle submit errors`, `docs: update setup guide`.
+- Commits: Conventional Commits con descripción en español, por ejemplo `feat: añade formulario de contacto`, `fix: corrige errores de envío`, `docs: actualiza guía de instalación`.
 - No hagas commit, push, merge, release ni deploy sin solicitud explícita.
 - No reescribas historial compartido ni uses `git push --force` sin autorización expresa.
 - No incluyas archivos `.env`, credenciales, datos reales de clientes ni artefactos generados innecesarios.

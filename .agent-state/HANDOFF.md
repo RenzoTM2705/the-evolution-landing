@@ -46,7 +46,7 @@ Ver `CONTEXT.md` → «Decisiones técnicas».
 
 ## Próxima acción concreta
 
-`git checkout develop && git checkout -b feat/phase-1-foundation`, y después el scaffold con Vite (plantilla react-ts) usando pnpm.
+`git checkout develop && git checkout -b feat/fase-1-base`, y después el scaffold con Vite (plantilla react-ts) usando pnpm.
 
 ## Restricciones para el siguiente agente
 
