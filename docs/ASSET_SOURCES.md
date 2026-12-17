@@ -114,3 +114,11 @@ Licencia OFL: https://openfontlicense.org/ — permite uso, incrustación y redi
 ## 6. Texturas y ruido procedurales (sin licencia externa)
 - Grano de película, ruido analógico y líneas de escaneo: generados por shader/canvas en el proyecto.
 - Partículas y visualizaciones de redes neuronales: código propio.
+
+## 6. Recursos propios (Phase 6)
+
+| Recurso | Ruta | Origen | Licencia |
+|---|---|---|---|
+| Imagen para compartir (1200×630) | `public/og-image.png` | Captura del hero propio (EN) generada con Playwright | Propia del proyecto |
+| Favicon e icono táctil (180×180) | `public/favicon.svg`, `public/apple-touch-icon.png` | Diseño propio; el PNG se rasteriza del SVG con ImageMagick | Propia del proyecto |
+| Página 404 | `public/404.html`, `public/404.js` | Propia, sin recursos externos | Propia del proyecto |

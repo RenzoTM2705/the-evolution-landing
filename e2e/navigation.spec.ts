@@ -114,3 +114,31 @@ test('scroll reveals are complete once their element is centred', async ({ page,
     await expect.poll(() => page.locator('[data-exhibit] picture').nth(i).evaluate((p) => p.style.clipPath)).toMatch(/inset\(0px 0px 0%\)|^$/)
   }
 })
+
+test('the production Content Security Policy blocks nothing (intro 3D, page, 404)', async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as unknown as { __csp: string[] }).__csp = []
+    document.addEventListener('securitypolicyviolation', (e) =>
+      (window as unknown as { __csp: string[] }).__csp.push(`${e.violatedDirective} ${e.blockedURI}`),
+    )
+    sessionStorage.setItem('evolution:locale', 'es')
+  })
+  const response = await page.goto('/')
+  expect(response?.headers()['content-security-policy']).toContain("default-src 'self'")
+  // Let the intro load its 3D room (model, textures, shader) before skipping it.
+  await expect(page.getByRole('dialog')).toBeVisible({ timeout: 15_000 })
+  await page.waitForTimeout(4000)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (let y = 0; y < height; y += 1500) {
+    await scrollBy(page, 1500)
+    await page.waitForTimeout(40)
+  }
+  expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([])
+
+  const missing = await page.goto('/esta-pagina-no-existe')
+  expect(missing?.status()).toBe(404)
+  await expect(page.getByRole('heading', { level: 1, name: 'Página no encontrada' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Volver a La evolución' })).toHaveAttribute('href', '/')
+})

@@ -46,3 +46,19 @@ APROBADO CON OBSERVACIONES (NVDA y móvil físico pendientes).
 
 - Fecha: 2026-12-17
 - Auditado por: `QA` — Claude Opus 5.5
+
+---
+
+## Phase 6 — QA final (2026-12-17)
+
+| Comprobación | Resultado |
+|---|---|
+| `pnpm test:e2e` (5 perfiles + `solo`), lint, typecheck, build | OK |
+| CSP de producción en la vista previa: intro 3D, página completa y 404 | 0 violaciones en los 5 perfiles |
+| Enlaces externos (86) | 86 × HTTP 200 |
+| `pnpm audit` | Sin vulnerabilidades conocidas |
+| Secretos en el repositorio y en `dist/` | Ninguno |
+| Historial Git | 22 commits del propietario; sin trailers de coautoría |
+| Contenido de prueba visible | **Marcador del timelapse en la intro** (pendiente del video del propietario) |
+
+Estado: APROBADO CON OBSERVACIONES (video pendiente; NVDA y móvil físico sin probar).

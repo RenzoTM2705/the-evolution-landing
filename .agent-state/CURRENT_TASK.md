@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 5 — Optimization & Responsiveness (completada, pendiente de aprobación). Phases 0–4 aprobadas.
+PHASE 6 — Final QA & Delivery (QA completada; publicación pendiente de autorización). Phases 0–5 aprobadas.
 
 ## Estado
 
@@ -23,8 +23,10 @@ PHASE 5 — Optimization & Responsiveness (completada, pendiente de aprobación)
 - [x] Phase 4: momentos orquestados por capítulo, ejes tipográficos con scroll, revelado de imágenes, salida del hero, NeuralField WebGL, cierre con Replay.
 - [x] Phase 4 aprobada; corrección del fundido de la cronología horizontal.
 - [x] Phase 5: Playwright (Chromium, Firefox, WebKit, Pixel 7, iPhone 15) con e2e, axe y movimiento reducido; LCP, CLS, JS inicial e INP medidos; correcciones de imágenes, botón de idioma, precarga de fuentes y montaje diferido de animaciones.
-- [ ] Aprobación de Phase 5.
-- [ ] Phase 6 — Final QA & Delivery (Vercel, con autorización).
+- [x] Phase 5 aprobada; corrección del raíl y de las animaciones centradas.
+- [x] Phase 6: SEO (OG, robots, sitemap), 404, cabeceras de seguridad y caché, CI, enlaces, auditoría de dependencias y secretos, README.
+- [ ] Autorización: repositorio en GitHub + push.
+- [ ] Autorización: proyecto y despliegue en Vercel; verificación en producción.
 - [ ] Pendiente sin cubrir: lector de pantalla real (NVDA), dispositivo móvil físico, compresión del video (falta el archivo).
 - [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
 
