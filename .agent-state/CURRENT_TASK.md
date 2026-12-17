@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 1 — Foundation & Design System (completada, pendiente de aprobación). Fase anterior: Phase 0 aprobada.
+PHASE 2 — Cinematic Intro (completada, pendiente de aprobación). Phase 0 y Phase 1 aprobadas.
 
 ## Estado
 
@@ -12,33 +12,35 @@ PHASE 1 — Foundation & Design System (completada, pendiente de aprobación). F
 
 ## Trabajo completado
 
-- [x] Repo `the-evolution` inicializado (`main`, `develop`, `doc/phase-0-planning`).
-- [x] Plantillas copiadas y adaptadas (AGENTS, PROJECT_BRIEF, CONTEXT, MEMORY, checklists, `.agent-state`).
-- [x] Skill `frontend-design` verificada e instalada en `~/.claude/skills/`.
-- [x] Versiones de dependencias verificadas en npm (sin instalar).
-- [x] Cronología verificada contra fuentes; imágenes y licencias consultadas en las APIs de Commons y Poly Haven.
-- [x] 8 entregables en `docs/` + `PROJECT_BRIEF.md`.
+- [x] Phase 0: planificación (docs/).
+- [x] Phase 1: base, tokens, i18n, GSAP+Lenis, menú, timeline, hero y 6 capítulos.
+- [x] Phase 2: máquina de estados, preloader, escena Three.js, shader de estática, cámara, marcador del timelapse, empalme con el hero, audio Web Audio, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog, carga diferida.
 
 ## Trabajo pendiente
 
-- [x] Phase 1: base, tokens, i18n, GSAP+Lenis, menú, timeline, hero y 6 capítulos (typecheck, lint y build OK; probado en 375/768/1280/1440 px).
-- [ ] Aprobación de Phase 1.
-- [ ] Phase 2 — Cinematic Intro (rama `feat/fase-2-intro`).
+- [ ] Aprobación de Phase 2.
+- [ ] Phase 3 — capítulos editoriales (rama `feat/fase-3-editorial`).
+- [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
 
-## Archivos afectados
+## Archivos afectados (Phase 2)
 
 | Archivo | Cambio |
 |---|---|
-| `docs/*.md` | Nuevos (planificación) |
-| `PROJECT_BRIEF.md`, `CONTEXT.md`, `MEMORY.md`, `AGENTS.md`, `README.md` | Adaptados al proyecto |
+| `src/features/intro/*` | Nuevos: máquina de estados, secuencia, timeline, estática 2D |
+| `src/three/*` | Nuevos: escena, shader, carga de recursos, capacidades, dispose |
+| `src/audio/AudioController.ts` | Nuevo |
+| `src/app/providers/{IntroProvider,introContext,ScrollProvider,SoundProvider}` | Nuevo / bloqueo de scroll / audio real |
+| `src/app/{App,Experience}.tsx`, `src/features/hero/Hero.tsx`, `src/features/navigation/NavBar.tsx` | Integración, entrada del hero, Replay activo |
+| `public/models/television_01/`, `public/textures/wall/` | Recursos CC0 de Poly Haven |
 
 ## Próxima acción
 
-Tras la aprobación: crear `feat/fase-2-intro` desde `develop`. Pendiente sin probar: modo prefers-reduced-motion emulado y número de ScrollTriggers tras cambiar de idioma.
+Tras la aprobación: crear `feat/fase-3-editorial` desde `develop`.
 
 ## Bloqueos y decisiones pendientes
 
 - Preguntas abiertas en `PROJECT_BRIEF.md` (fecha del video, enlace al portfolio, nombre del repo en GitHub, dominio).
+- Sin probar: `prefers-reduced-motion` emulado (la herramienta del navegador no lo permite) y salida de audio audible.
 
 ## Última actualización
 

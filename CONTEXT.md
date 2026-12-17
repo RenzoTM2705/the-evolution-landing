@@ -36,7 +36,7 @@ Máquina de estados de la intro: `PRELOADING → INTRO_PLAYING → INTRO_COMPLET
 - Estado vivo en `.agent-state/`.
 
 ## Estructura de carpetas
-Ver [docs/TECHNICAL_ARCHITECTURE.md §2](docs/TECHNICAL_ARCHITECTURE.md#2-estructura-de-carpetas). Implementado en Phase 1: `app/`, `features/{hero,chapters,navigation}`, `components/`, `animation/`, `data/`, `i18n/`, `a11y/`, `styles/`. Pendiente: `features/{preloader,intro,credits}`, `three/`, `audio/` (Phase 2+).
+Ver [docs/TECHNICAL_ARCHITECTURE.md §2](docs/TECHNICAL_ARCHITECTURE.md#2-estructura-de-carpetas). Implementado en Phase 1: `app/`, `features/{hero,chapters,navigation}`, `components/`, `animation/`, `data/`, `i18n/`, `a11y/`, `styles/`. Phase 2: `features/intro/`, `three/{intro,utils}/`, `audio/`, `app/providers/IntroProvider`. Pendiente: `features/credits` (Phase 5).
 
 ## Integraciones y variables de entorno
 Ninguna. Sitio estático sin secretos.
@@ -56,6 +56,11 @@ Ninguna. Sitio estático sin secretos.
 | Capítulo activo calculado por posición en cada update de ScrollTrigger | Correcto tras saltos directos, scroll rápido e inverso | 2026-12-16, Phase 1 |
 | Menú compacto («Menú») por debajo de 1024 px | Los seis controles no caben en una línea en tablet/móvil | 2026-12-16, Phase 1 |
 | Contextos React en archivos `*Context.ts` separados de los providers | Fast Refresh (regla only-export-components) | 2026-12-16, Phase 1 |
+| Máquina de estados de la intro como reducer puro (`introMachine.ts`) + watchdog de 25 s | Transiciones predecibles; nunca se queda atrapado en la intro | 2026-12-16, Phase 2 |
+| Intro cargada con `React.lazy` (chunk propio con Three.js) | El bundle principal queda en ~131 kB gzip; quien ya vio la intro no descarga Three.js | 2026-12-16, Phase 2 |
+| Sonidos de la intro sintetizados con Web Audio | Sin archivos ni licencias; se activan solo tras un gesto | 2026-12-16, Phase 2 |
+| Fallback 2D (estática en canvas) sin WebGL; preloader con timeout de 8 s | La intro siempre se completa aunque falle el 3D o la red | 2026-12-16, Phase 2 |
+| Con `prefers-reduced-motion` la intro no se reproduce automáticamente | Evita el movimiento de cámara; Replay sigue disponible a petición | 2026-12-16, Phase 2 |
 
 ## Requisitos no funcionales
 - Responsive: móvil, tablet y escritorio, con variantes de animación por `gsap.matchMedia`.

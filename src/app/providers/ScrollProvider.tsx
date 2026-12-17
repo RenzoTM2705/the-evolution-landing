@@ -2,16 +2,20 @@ import Lenis from 'lenis'
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { gsap, ScrollTrigger } from '../../animation/gsap'
 import { useReducedMotion } from '../../a11y/useReducedMotion'
+import { isIntroActive } from '../../features/intro/introMachine'
+import { useIntro } from './introContext'
 import { ScrollContext } from './scrollContext'
-
 
 /**
  * Single Lenis instance synchronised with ScrollTrigger
  * (docs/TECHNICAL_ARCHITECTURE.md §6). Disabled with reduced motion.
+ * Scrolling is locked while the intro plays; every run starts at the top.
  */
 export function ScrollProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion()
   const lenisRef = useRef<Lenis | null>(null)
+  const { state } = useIntro()
+  const locked = isIntroActive(state)
 
   useEffect(() => {
     if (reduced) return
@@ -31,6 +35,22 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       lenisRef.current = null
     }
   }, [reduced])
+
+  useEffect(() => {
+    if (!locked) {
+      lenisRef.current?.start()
+      return
+    }
+    const root = document.documentElement
+    window.scrollTo(0, 0)
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true })
+    lenisRef.current?.stop()
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = ''
+      ScrollTrigger.refresh()
+    }
+  }, [locked, reduced])
 
   // Fonts change line lengths: recompute trigger positions once they are ready.
   useEffect(() => {
