@@ -31,16 +31,23 @@ export function useActiveChapter(scope: RefObject<HTMLElement | null>, selector 
         }
       }
 
-      ScrollTrigger.create({
-        trigger: sections[0],
-        start: 'top bottom',
-        endTrigger: document.documentElement,
-        end: 'bottom bottom',
-        onUpdate: update,
-        onRefresh: update,
-        onLeaveBack: update,
-      })
+      // Plain scroll listener (see TimelineRail): valid wherever pins add height.
+      // Measured on the next frame, once ScrollTrigger and Lenis have placed the pins.
+      let frame = 0
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(() => {
+          frame = 0
+          update()
+        })
+      }
+      window.addEventListener('scroll', onScroll, { passive: true })
+      ScrollTrigger.addEventListener('refresh', update)
       update()
+      return () => {
+        cancelAnimationFrame(frame)
+        window.removeEventListener('scroll', onScroll)
+        ScrollTrigger.removeEventListener('refresh', update)
+      }
     },
     { scope },
   )

@@ -24,9 +24,14 @@ export function Exhibit({ milestone, flip }: { milestone: Milestone; flip: boole
         {image ? (
           <ArchivePicture image={image} sizes="(min-width: 768px) 55vw, 100vw" />
         ) : (
-          <p aria-hidden="true" data-exhibit-year className="display tabular leading-[0.85] text-accent [font-size:clamp(4.5rem,17vw,15rem)]">
-            {year}
-          </p>
+          // The year opens from narrow to the era's width while scrolling (chapterMotion.ts);
+          // an invisible copy at the final width reserves its box, so nothing below moves.
+          <div aria-hidden="true" className="grid leading-[0.85] text-accent [font-size:clamp(4.5rem,17vw,15rem)]">
+            <p className="display tabular invisible [grid-area:1/1]">{year}</p>
+            <p data-exhibit-year className="display tabular [grid-area:1/1]">
+              {year}
+            </p>
+          </div>
         )}
       </div>
 

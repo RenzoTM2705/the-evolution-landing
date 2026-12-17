@@ -89,4 +89,6 @@
 | La era de la inteligencia | `IntelligenceNetwork` | Pin + NeuralField WebGL (calidad alta) | SVG estático salvo calidad alta | SVG estático |
 | ¿Qué viene después? | `Closing` | Ejes a `wdth 150 / wght 150`, horizonte que se extiende, «Repetir intro» | Igual | Estático |
 
+Regla (2026-12-17, petición del propietario): **toda animación ligada al scroll termina cuando su elemento queda centrado** (`end: 'center center'`), nunca fuera de pantalla. Los pins muestran su contenido centrado durante todo el tramo.
+
 Global (`chapterMotion.ts`): ejes tipográficos de cada título interpolados desde la era anterior, años grandes que se abren, fotografías reveladas con `clip-path`, salida del hero.

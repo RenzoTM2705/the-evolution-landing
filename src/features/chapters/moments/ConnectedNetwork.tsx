@@ -29,7 +29,8 @@ const LINKS = NODES.flatMap((node, i) =>
 /**
  * THE CONNECTED WORLD — orchestrated moment (docs/ANIMATION_PLAN.md §4):
  * a network of the chapter's milestones. As the reader scrolls, each node
- * appears in chronological order and its links to earlier nodes are drawn.
+ * appears in chronological order and its links to earlier nodes are drawn;
+ * the network is complete when it reaches the centre of the viewport.
  * No pin. With reduced motion the complete network is shown.
  */
 export function ConnectedNetwork() {
@@ -41,7 +42,7 @@ export function ConnectedNetwork() {
       const mm = gsap.matchMedia()
       mm.add(MOTION_QUERIES.motionOk, () => {
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'bottom 40%', scrub: true },
+          scrollTrigger: { trigger: root.current, start: 'top 80%', end: 'center center', scrub: true },
         })
         NODES.forEach((_, i) => {
           tl.fromTo(`[data-node="${i}"]`, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.4, transformOrigin: 'center' }, i)

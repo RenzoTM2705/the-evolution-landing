@@ -10,6 +10,24 @@ export async function openMain(page: Page, locale: Locale = 'es') {
   }, locale)
   await page.goto('/')
   await page.locator('html[data-motion-ready]').waitFor({ state: 'attached' })
+  await waitForStableLayout(page)
+}
+
+/** Web fonts loaded and page height unchanged for 600 ms (triggers re-measured). */
+export async function waitForStableLayout(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    let last = -1
+    let stableSince = performance.now()
+    while (performance.now() - stableSince < 600) {
+      await new Promise((r) => setTimeout(r, 100))
+      const h = document.documentElement.scrollHeight
+      if (h !== last) {
+        last = h
+        stableSince = performance.now()
+      }
+    }
+  })
 }
 
 /** Scrolls by script (mobile WebKit has no mouse wheel). */

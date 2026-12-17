@@ -26,7 +26,7 @@ export function Closing() {
       mm.add(MOTION_QUERIES.motionOk, () => {
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'center 55%', scrub: true },
+          scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'center center', scrub: true },
         })
         tl.fromTo('[data-closing-line]', { '--display-wdth': 50, '--display-wght': 900, opacity: 0 }, { '--display-wdth': wdth, '--display-wght': wght, opacity: 1 })
           .fromTo('[data-horizon]', { scaleX: 0 }, { scaleX: 1 }, 0.2)

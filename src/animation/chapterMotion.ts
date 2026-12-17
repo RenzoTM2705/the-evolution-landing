@@ -1,5 +1,5 @@
 import { ERAS, type EraId } from '../data/eras'
-import { gsap, MOTION_QUERIES, ScrollTrigger } from './gsap'
+import { gsap, MOTION_QUERIES } from './gsap'
 
 /**
  * Global scroll choreography shared by every chapter (docs/ANIMATION_PLAN.md §3–4):
@@ -9,7 +9,9 @@ import { gsap, MOTION_QUERIES, ScrollTrigger } from './gsap'
  *  - Archive photographs are revealed with a vertical clip-path.
  *  - The hero recedes (scale + fade) as the reader leaves it.
  *
- * Everything is scrubbed or reversible, so jumps and reverse scrolling are safe.
+ * Every reveal is scrubbed and completes when its element reaches the centre
+ * of the viewport (never after it has left the screen), so jumps and reverse
+ * scrolling are safe.
  * Must run inside a gsap.context (useGSAP); returns the matchMedia for cleanup.
  */
 export function setupChapterMotion(sections: { el: HTMLElement; era: EraId }[], initial: EraId) {
@@ -30,7 +32,8 @@ export function setupChapterMotion(sections: { el: HTMLElement; era: EraId }[], 
             '--display-wght': to.wght,
             ease: 'none',
             immediateRender: false,
-            scrollTrigger: { trigger: title, start: 'top 90%', end: 'top 35%', scrub: true },
+            // Ends just before the exact centre: the title reflows (and changes height) as it widens.
+            scrollTrigger: { trigger: title, start: 'top 90%', end: 'center 55%', scrub: true },
           },
         )
       }
@@ -43,21 +46,25 @@ export function setupChapterMotion(sections: { el: HTMLElement; era: EraId }[], 
             '--display-wdth': to.wdth,
             opacity: 1,
             ease: 'none',
-            scrollTrigger: { trigger: year, start: 'top 95%', end: 'top 45%', scrub: true },
+            scrollTrigger: { trigger: year, start: 'top bottom', end: 'center center', scrub: true },
           },
         )
       }
       previous = era
     }
 
-    // Archive photographs: revealed top to bottom; hidden again when scrolling back above them.
-    const pictures = gsap.utils.toArray<HTMLElement>('[data-exhibit] picture')
-    gsap.set(pictures, { clipPath: 'inset(0 0 100% 0)' })
-    ScrollTrigger.batch(pictures, {
-      start: 'top 85%',
-      onEnter: (batch) => gsap.to(batch, { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'power3.inOut', stagger: 0.1, overwrite: true }),
-      onLeaveBack: (batch) => gsap.to(batch, { clipPath: 'inset(0 0 100% 0)', duration: 0.4, ease: 'none', overwrite: true }),
-    })
+    // Archive photographs: revealed top to bottom, fully visible once centred.
+    for (const picture of gsap.utils.toArray<HTMLElement>('[data-exhibit] picture')) {
+      gsap.fromTo(
+        picture,
+        { clipPath: 'inset(0 0 100% 0)' },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          ease: 'power2.out',
+          scrollTrigger: { trigger: picture, start: 'top 90%', end: 'center center', scrub: true },
+        },
+      )
+    }
 
     // Hero exit.
     const hero = document.querySelector<HTMLElement>('[data-hero-content]')
