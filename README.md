@@ -5,7 +5,7 @@
 
 Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (habitación oscura, TV analógica, timelapse) da paso a una landing editorial de seis capítulos, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.
 
-> **Estado:** Phase 6 — QA final completada; pendiente de autorización para publicar en GitHub y desplegar en Vercel. Timelapse integrado.
+> **Estado:** versión final publicada en **https://the-evolution-landing.vercel.app** (Vercel, despliegue automático desde `main`).
 
 ## Documentación
 

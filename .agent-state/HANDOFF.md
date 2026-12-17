@@ -6,7 +6,7 @@ Permitir que cualquier sesión publique el proyecto (GitHub + Vercel) o continú
 
 ## Estado real del proyecto
 
-Phases 0–5 aprobadas; Phase 6 (QA final) completada en `develop`, pendiente de aprobación. **Sin remoto Git y sin despliegue**: ambos requieren autorización explícita del propietario. `main` solo tiene el commit inicial.
+Phases 0–5 aprobadas; Phase 6 (QA final) completada en `develop`, pendiente de aprobación. Publicado el 2026-12-17: repositorio público https://github.com/RenzoTM2705/the-evolution-landing (`main` = versión final, `develop`) y producción en https://the-evolution-landing.vercel.app (Vercel conectado al repositorio: cada push a `main` despliega).
 
 ## Cambios realizados
 
@@ -34,7 +34,7 @@ Ver `.agent-state/QA_REPORT.md`. `pnpm test:e2e`, lint, typecheck y build en ver
 
 ## Próxima acción
 
-Con autorización: crear el repositorio en GitHub (cuenta del propietario), hacer push de `main` y `develop`, crear el proyecto en Vercel, desplegar y verificar en producción (cabeceras, 404, OG, robots/sitemap, intro).
+Mantenimiento: registrar la herramienta de IA del timelapse en `docs/ASSET_SOURCES.md`; probar con NVDA y en un móvil físico.
 
 ## Restricciones
 
