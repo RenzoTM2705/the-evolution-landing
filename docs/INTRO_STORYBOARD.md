@@ -108,3 +108,10 @@ stateDiagram-v2
 - **Fallos**: si WebGL no está disponible → secuencia 2D (imagen de la habitación + estática en canvas + video). Si el video falla o tarda más de 4 s → se muestra el póster del hero y se pasa a `INTRO_COMPLETED`. Nunca hay bloqueo permanente: un *watchdog* fuerza `MAIN_EXPERIENCE` a los 25 s.
 - **Movimiento reducido**: sin intro animada; se muestra el hero estático con el póster y un enlace «Play intro» opcional.
 - **sessionStorage**: `evolution:intro-played = "1"` al completar u omitir.
+
+## 8. Video entregado (2026-12-17)
+
+- Maestro del propietario: 1280×720, 24 fps, **10 s**, 8 planos (estática → ábaco → engranajes → válvulas → PC → fibra → móvil → red neuronal → horizonte).
+- Codificado sin audio: WebM VP9 (CRF 34, 2 pasadas) y MP4 H.264 (CRF 23, `faststart`).
+- La duración se lee de los metadatos al precargar; la línea de tiempo se adapta a ella (intro total ≈ 22 s; *watchdog* subido a 32 s).
+- El último fotograma tiene el horizonte a media altura: una línea HTML idéntica lo sustituye por fundido y desciende hasta el horizonte del hero (78 %).

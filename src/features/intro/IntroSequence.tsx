@@ -33,6 +33,7 @@ export function IntroSequence() {
   const fallbackRef = useRef<HTMLDivElement>(null)
   const flashRef = useRef<HTMLDivElement>(null)
   const timelapseRef = useRef<HTMLDivElement>(null)
+  const horizonRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const endingRef = useRef<HTMLDivElement>(null)
   const skipRef = useRef<HTMLButtonElement>(null)
@@ -68,6 +69,7 @@ export function IntroSequence() {
     const flash = flashRef.current!
     const timelapse = timelapseRef.current!
     const ending = endingRef.current!
+    const horizon = horizonRef.current!
     const video = videoRef.current
     let scene: IntroScene | null = null
 
@@ -84,7 +86,7 @@ export function IntroSequence() {
     }
 
     const stage = (scene ? canvasRef.current : fallbackRef.current)!
-    const tl = buildIntroTimeline(scene?.params ?? null, { stage, flash, timelapse, video, ending }, () =>
+    const tl = buildIntroTimeline(scene?.params ?? null, { stage, flash, timelapse, video, videoSeconds: assets?.video?.seconds ?? null, ending, horizon }, () =>
       dispatch({ type: 'SEQUENCE_END' }),
     )
     if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__intro = { tl, params: scene?.params }
@@ -148,7 +150,7 @@ export function IntroSequence() {
           <video
             ref={videoRef}
             className="h-full w-full object-cover"
-            src={video}
+            src={video.src}
             muted
             playsInline
             preload="auto"
@@ -172,7 +174,7 @@ export function IntroSequence() {
 
       {/* Last frame: black with a horizon of light, identical to the hero background. */}
       <div ref={endingRef} aria-hidden="true" className="invisible absolute inset-0 bg-black opacity-0">
-        <div className="absolute inset-x-0 top-[78%] h-px bg-white/70 shadow-[0_0_60px_12px] shadow-white/15" />
+        <div ref={horizonRef} className="absolute inset-x-0 top-[78%] h-px bg-white/70 shadow-[0_0_60px_12px] shadow-white/15" />
       </div>
 
       {/* Preloader */}
