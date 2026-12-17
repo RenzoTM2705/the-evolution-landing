@@ -1,6 +1,8 @@
 import type { Locale } from './types'
 
 const en = {
+  brand: 'The Evolution',
+  documentTitle: 'The Evolution: from the first calculation to artificial intelligence',
   skipToContent: 'Skip to content',
   nav: {
     label: 'Main',
@@ -11,7 +13,7 @@ const en = {
     soundOff: 'Sound off',
     replay: 'Replay intro',
     language: 'Language',
-    switchTo: 'Ver en español',
+    switchTo: 'View in Spanish',
     openMenu: 'Menu',
     closeMenu: 'Close',
   },
@@ -45,6 +47,8 @@ const en = {
 export type Dictionary = typeof en
 
 const es: Dictionary = {
+  brand: 'La evolución',
+  documentTitle: 'La evolución: del primer cálculo a la inteligencia artificial',
   skipToContent: 'Saltar al contenido',
   nav: {
     label: 'Principal',
@@ -55,7 +59,7 @@ const es: Dictionary = {
     soundOff: 'Sonido desactivado',
     replay: 'Repetir intro',
     language: 'Idioma',
-    switchTo: 'View in English',
+    switchTo: 'Ver en inglés',
     openMenu: 'Menú',
     closeMenu: 'Cerrar',
   },
@@ -82,7 +86,7 @@ const es: Dictionary = {
   chronology: (chapter: string) => `${chapter}: cronología`,
   creditsTitle: 'Créditos',
   closing: 'La evolución nunca termina.',
-  credits: 'Televisor 3D: «Television 01» de Gabriel Radić. Textura de pared: «Clay Plaster» de Amal Kumar. Ambos de Poly Haven, CC0. Los sonidos de la intro se sintetizan en el navegador. Las imágenes de archivo son de dominio público o CC0, de Wikimedia Commons.',
+  credits: 'Televisor 3D de Gabriel Radić y textura de pared de yeso de Amal Kumar, ambos de Poly Haven (CC0). Los sonidos de la intro se sintetizan en el navegador. Las imágenes de archivo son de dominio público o CC0, de Wikimedia Commons.',
   announceChapter: (title: string) => `Capítulo: ${title}`,
 }
 

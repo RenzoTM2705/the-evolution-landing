@@ -28,7 +28,7 @@ export function ArchivePicture({ image, sizes }: { image: ArchiveImage; sizes: s
           rel="noreferrer"
           className="underline decoration-muted/60 underline-offset-4 hover:text-ink"
         >
-          {image.credit.author}
+          {pick(image.credit.author)}
         </a>
         , {image.credit.license === 'CC0' ? 'CC0' : pick({ en: 'public domain', es: 'dominio público' })}.
       </figcaption>

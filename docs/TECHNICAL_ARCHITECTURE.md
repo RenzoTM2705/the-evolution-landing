@@ -158,7 +158,7 @@ Selección del video: `<source>` AV1 → VP9 → H.264 y variante 720p si `navig
 - Idioma inicial: `sessionStorage` → `navigator.language` → `en`. Se actualiza `<html lang>`.
 - Textos de interfaz en `i18n/dictionaries/{en,es}.ts` con un tipo común (las claves que faltan son un error de compilación).
 - Contenido histórico: `milestones.ts` con campos `{ en: string; es: string }`.
-- Títulos de marca (THE EVOLUTION, nombres de capítulo y el cierre) se mantienen en inglés en ambos idiomas; el subtítulo y los textos se traducen.
+- **Un solo idioma por vista** (decisión del propietario, 2026-12-17): todo el texto visible y accesible sigue el selector EN/ES, incluidos la marca («La evolución»), los capítulos, el cierre, las etiquetas de las fuentes, los títulos de obras citadas, los nombres de instituciones (p. ej. «Museo de Historia de la Computación») y el `<title>` del documento. Solo se mantienen sin traducir nombres propios de productos, sistemas, revistas e identificadores (Nature, arXiv, NeXT, Deep Blue…).
 - SEO bilingüe (rutas `/` y `/es/` con prerender y `hreflang`): se evalúa en Phase 5; en Phase 1 el idioma no cambia la URL.
 
 ## 10. Accesibilidad (arquitectura)

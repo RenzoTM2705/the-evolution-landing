@@ -13,7 +13,7 @@ export interface Milestone {
   year: Localized
   title: Localized
   text: Localized
-  sources: readonly { label: string; url: string }[]
+  sources: readonly { label: Localized; url: string }[]
   /** Archive image (public domain / CC0 only). */
   image?: ImageKey
   /** Shown as a large exhibit instead of a timeline row. */
@@ -23,13 +23,15 @@ export interface Milestone {
 const y = (year: string): Localized => ({ en: year, es: year })
 
 const CHM = (year: number) => ({
-  label: `Computer History Museum, Timeline ${year}`,
+  label: { en: `Computer History Museum, timeline ${year}`, es: `Museo de Historia de la Computación, cronología ${year}` },
   url: `https://www.computerhistory.org/timeline/${year}/`,
 })
-const MACTUTOR = (name: string, path: string) => ({
-  label: `MacTutor, ${name}`,
-  url: `https://mathshistory.st-andrews.ac.uk/${path}/`,
-})
+const MACTUTOR = (name: string | Localized, path: string) => {
+  const n = typeof name === 'string' ? { en: name, es: name } : name
+  return { label: { en: `MacTutor, ${n.en}`, es: `MacTutor, ${n.es}` }, url: `https://mathshistory.st-andrews.ac.uk/${path}/` }
+}
+/** Same label in both languages (proper names, journal references, identifiers). */
+const same = (label: string): Localized => ({ en: label, es: label })
 
 export const MILESTONES: readonly Milestone[] = [
   // ─── 01 THE ORIGIN ───────────────────────────────────────────────
@@ -42,7 +44,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Babylonian scribes wrote numbers on clay in a sexagesimal place-value system, the earliest positional system on record. We still use it to divide hours and angles.',
       es: 'Los escribas babilonios escribían números en arcilla con un sistema posicional sexagesimal, el primero documentado. Todavía lo usamos para dividir las horas y los ángulos.',
     },
-    sources: [MACTUTOR('Babylonian numerals', 'HistTopics/Babylonian_numerals')],
+    sources: [MACTUTOR({ en: 'Babylonian numerals', es: 'numerales babilonios' }, 'HistTopics/Babylonian_numerals')],
     image: 'ybc7289',
     featured: true,
   },
@@ -55,7 +57,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Beads sliding on rods made arithmetic fast and portable. The Chinese suanpan is its best-known form.',
       es: 'Cuentas que se deslizan sobre varillas hicieron la aritmética rápida y portátil. El suanpan chino es su forma más conocida.',
     },
-    sources: [{ label: 'Computer History Museum, Calculators', url: 'https://www.computerhistory.org/revolution/calculators/1/38' }],
+    sources: [{ label: { en: 'Computer History Museum, Calculators', es: 'Museo de Historia de la Computación, calculadoras' }, url: 'https://www.computerhistory.org/revolution/calculators/1/38' }],
   },
   {
     id: 'antikythera',
@@ -66,7 +68,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'A geared astronomical calculator recovered from a Greek shipwreck: the most sophisticated mechanism known from the ancient world.',
       es: 'Una calculadora astronómica de engranajes recuperada de un naufragio griego: el mecanismo más sofisticado que se conoce de la Antigüedad.',
     },
-    sources: [{ label: 'Antikythera Mechanism Research Project', url: 'http://www.antikythera-mechanism.gr/project/overview' }],
+    sources: [{ label: { en: 'Antikythera Mechanism Research Project', es: 'Proyecto de investigación del mecanismo de Anticitera' }, url: 'http://www.antikythera-mechanism.gr/project/overview' }],
   },
   {
     id: 'brahmagupta-zero',
@@ -154,7 +156,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Gottfried Leibniz’s calculating machine introduced the stepped drum for multiplication, a mechanism that calculators kept using for nearly three centuries.',
       es: 'La máquina de calcular de Gottfried Leibniz introdujo el tambor escalonado para multiplicar, un mecanismo que las calculadoras usaron durante casi tres siglos.',
     },
-    sources: [MACTUTOR('Leibniz', 'Biographies/Leibniz'), { label: 'Computer History Museum, Computers timeline', url: 'https://www.computerhistory.org/timeline/computers/' }],
+    sources: [MACTUTOR('Leibniz', 'Biographies/Leibniz'), { label: { en: 'Computer History Museum, Computers timeline', es: 'Museo de Historia de la Computación, cronología de los computadores' }, url: 'https://www.computerhistory.org/timeline/computers/' }],
     image: 'leibniz',
     featured: true,
   },
@@ -169,7 +171,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       {
-        label: 'Science Museum, Babbage’s Difference Engines',
+        label: { en: 'Science Museum, Babbage’s Difference Engines', es: 'Museo de la Ciencia de Londres, las máquinas diferenciales de Babbage' },
         url: 'https://www.sciencemuseum.org.uk/objects-and-stories/charles-babbages-difference-engines-and-science-museum',
       },
     ],
@@ -183,7 +185,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Babbage designed a general-purpose machine with a “store” to hold numbers and a separate “mill” to calculate. It was to be programmed with punched cards, an idea borrowed from the Jacquard loom.',
       es: 'Babbage diseñó una máquina de propósito general con un «almacén» para guardar números y un «molino» separado para calcular. Se programaría con tarjetas perforadas, una idea tomada del telar de Jacquard.',
     },
-    sources: [{ label: 'Computer History Museum, The Engines', url: 'https://www.computerhistory.org/babbage/engines/' }],
+    sources: [{ label: { en: 'Computer History Museum, The Engines', es: 'Museo de Historia de la Computación, las máquinas de Babbage' }, url: 'https://www.computerhistory.org/babbage/engines/' }],
     image: 'analyticalEngine',
     featured: true,
   },
@@ -198,7 +200,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       MACTUTOR('Lovelace', 'Biographies/Lovelace'),
-      { label: 'Computer History Museum, Ada Lovelace', url: 'https://www.computerhistory.org/babbage/adalovelace/' },
+      { label: { en: 'Computer History Museum, Ada Lovelace', es: 'Museo de Historia de la Computación, Ada Lovelace' }, url: 'https://www.computerhistory.org/babbage/adalovelace/' },
     ],
     image: 'lovelace',
     featured: true,
@@ -210,7 +212,7 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'Boolean algebra', es: 'El álgebra de Boole' },
     text: {
       en: 'In The Laws of Thought, George Boole gave logic an algebra of its own: the logical foundation of digital circuits.',
-      es: 'En The Laws of Thought, George Boole dio a la lógica un álgebra propia: el fundamento lógico de los circuitos digitales.',
+      es: 'En Las leyes del pensamiento, George Boole dio a la lógica un álgebra propia: el fundamento lógico de los circuitos digitales.',
     },
     sources: [MACTUTOR('Boole', 'Biographies/Boole')],
   },
@@ -225,7 +227,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       {
-        label: 'U.S. Census Bureau, Tabulation and Processing',
+        label: { en: 'U.S. Census Bureau, Tabulation and Processing', es: 'Oficina del Censo de EE. UU., tabulación y procesamiento' },
         url: 'https://www.census.gov/about/history/bureau-history/census-innovations/technology/tabulation-and-processing.html',
       },
     ],
@@ -237,9 +239,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'The Turing machine', es: 'La máquina de Turing' },
     text: {
       en: 'In On Computable Numbers, Alan Turing defined an abstract model of computation, the theoretical basis of the programmable computer.',
-      es: 'En On Computable Numbers, Alan Turing definió un modelo abstracto de computación, la base teórica del computador programable.',
+      es: 'En Sobre los números computables, Alan Turing definió un modelo abstracto de computación, la base teórica del computador programable.',
     },
-    sources: [MACTUTOR('Turing', 'Biographies/Turing'), { label: 'On Computable Numbers (PDF)', url: 'https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf' }],
+    sources: [MACTUTOR('Turing', 'Biographies/Turing'), { label: { en: 'On Computable Numbers (PDF)', es: 'Artículo original de Turing, 1936 (PDF)' }, url: 'https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf' }],
   },
 
   // ─── 02 THE MACHINES ─────────────────────────────────────────────
@@ -258,7 +260,7 @@ export const MILESTONES: readonly Milestone[] = [
     id: 'abc',
     chapter: 'machines',
     year: y('1942'),
-    title: { en: 'Atanasoff-Berry Computer', es: 'Atanasoff-Berry Computer' },
+    title: { en: 'Atanasoff-Berry Computer', es: 'El computador Atanasoff-Berry' },
     text: {
       en: 'Completed at Iowa State, the ABC pioneered electronic calculation with vacuum tubes.',
       es: 'Terminado en Iowa State, el ABC fue pionero del cálculo electrónico con válvulas de vacío.',
@@ -307,7 +309,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'A general-purpose electronic computer built with vacuum tubes was presented to the public, opening the electronic era of computing.',
       es: 'Se presentó al público un computador electrónico de propósito general construido con válvulas de vacío, que abrió la era electrónica de la computación.',
     },
-    sources: [CHM(1946), { label: 'Computer History Museum, Birth of the Computer', url: 'https://www.computerhistory.org/revolution/birth-of-the-computer/4' }],
+    sources: [CHM(1946), { label: { en: 'Computer History Museum, Birth of the Computer', es: 'Museo de Historia de la Computación, el nacimiento del computador' }, url: 'https://www.computerhistory.org/revolution/birth-of-the-computer/4' }],
     image: 'eniac',
     featured: true,
   },
@@ -321,8 +323,8 @@ export const MILESTONES: readonly Milestone[] = [
       es: 'En Bell Labs, John Bardeen y Walter Brattain demostraron el transistor de contacto puntual. Sustituiría a la válvula en casi todos los aparatos electrónicos.',
     },
     sources: [
-      { label: 'Computer History Museum, The Silicon Engine 1947', url: 'https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/' },
-      { label: 'Nobel Prize in Physics 1956', url: 'https://www.nobelprize.org/prizes/physics/1956/summary/' },
+      { label: { en: 'Computer History Museum, The Silicon Engine 1947', es: 'Museo de Historia de la Computación, historia del semiconductor, 1947' }, url: 'https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/' },
+      { label: { en: 'Nobel Prize in Physics 1956', es: 'Premio Nobel de Física 1956' }, url: 'https://www.nobelprize.org/prizes/physics/1956/summary/' },
     ],
     featured: true,
   },
@@ -369,9 +371,9 @@ export const MILESTONES: readonly Milestone[] = [
       es: 'Jack Kilby, en Texas Instruments, demostró en 1958 un circuito hecho por completo de material semiconductor. En 1959, Robert Noyce, en Fairchild, patentó el circuito integrado monolítico planar.',
     },
     sources: [
-      { label: 'Computer History Museum, The Silicon Engine 1958', url: 'https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/' },
-      { label: 'Computer History Museum, The Silicon Engine 1959', url: 'https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/' },
-      { label: 'Nobel Prize, Jack Kilby', url: 'https://www.nobelprize.org/prizes/physics/2000/kilby/facts/' },
+      { label: { en: 'Computer History Museum, The Silicon Engine 1958', es: 'Museo de Historia de la Computación, historia del semiconductor, 1958' }, url: 'https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/' },
+      { label: { en: 'Computer History Museum, The Silicon Engine 1959', es: 'Museo de Historia de la Computación, historia del semiconductor, 1959' }, url: 'https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/' },
+      { label: { en: 'Nobel Prize, Jack Kilby', es: 'Premio Nobel, Jack Kilby' }, url: 'https://www.nobelprize.org/prizes/physics/2000/kilby/facts/' },
     ],
   },
   {
@@ -381,9 +383,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'IBM System/360', es: 'IBM System/360' },
     text: {
       en: 'A family of compatible computers that standardised the architecture of the mainframe.',
-      es: 'Una familia de computadores compatibles que estandarizó la arquitectura del mainframe.',
+      es: 'Una familia de computadores compatibles que estandarizó la arquitectura del gran computador central.',
     },
-    sources: [CHM(1964), { label: 'Computer History Museum, Mainframe Computers', url: 'https://www.computerhistory.org/revolution/mainframe-computers/7' }],
+    sources: [CHM(1964), { label: { en: 'Computer History Museum, Mainframe Computers', es: 'Museo de Historia de la Computación, los grandes computadores centrales' }, url: 'https://www.computerhistory.org/revolution/mainframe-computers/7' }],
   },
   {
     id: 'moores-law',
@@ -394,7 +396,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Gordon Moore predicted that the number of components on a chip would keep doubling at a regular pace. The industry followed that rhythm for fifty years.',
       es: 'Gordon Moore predijo que el número de componentes por chip seguiría duplicándose a un ritmo regular. La industria siguió ese ritmo durante cincuenta años.',
     },
-    sources: [{ label: 'Computer History Museum, The Silicon Engine 1965', url: 'https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/' }],
+    sources: [{ label: { en: 'Computer History Museum, The Silicon Engine 1965', es: 'Museo de Historia de la Computación, historia del semiconductor, 1965' }, url: 'https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/' }],
   },
   {
     id: 'intel-4004',
@@ -406,7 +408,7 @@ export const MILESTONES: readonly Milestone[] = [
       es: 'El primer microprocesador comercial reunió la unidad central de proceso de un computador en un solo chip.',
     },
     sources: [
-      { label: 'Computer History Museum, The Silicon Engine 1971', url: 'https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/' },
+      { label: { en: 'Computer History Museum, The Silicon Engine 1971', es: 'Museo de Historia de la Computación, historia del semiconductor, 1971' }, url: 'https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/' },
       CHM(1971),
     ],
     featured: true,
@@ -420,7 +422,7 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'The Mother of All Demos', es: 'La madre de todas las demos' },
     text: {
       en: 'Douglas Engelbart and his team at SRI presented the oN-Line System, showing the mouse, hypertext, windows and video conferencing in a single live session.',
-      es: 'Douglas Engelbart y su equipo del SRI presentaron el oN-Line System y mostraron el ratón, el hipertexto, las ventanas y la videoconferencia en una sola sesión en directo.',
+      es: 'Douglas Engelbart y su equipo del SRI presentaron su sistema en línea y mostraron el ratón, el hipertexto, las ventanas y la videoconferencia en una sola sesión en directo.',
     },
     sources: [CHM(1968)],
     featured: true,
@@ -434,7 +436,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'The first nodes of ARPANET were connected: the origin of the internet.',
       es: 'Se conectaron los primeros nodos de ARPANET: el origen de Internet.',
     },
-    sources: [CHM(1969), { label: 'Internet Society, Brief History of the Internet', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/' }],
+    sources: [CHM(1969), { label: { en: 'Internet Society, Brief History of the Internet', es: 'Internet Society, breve historia de Internet' }, url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/' }],
   },
   {
     id: 'unix',
@@ -500,7 +502,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'ARPANET adopted the TCP/IP protocols, and the internet became a network of networks.',
       es: 'ARPANET adoptó los protocolos TCP/IP e Internet se convirtió en una red de redes.',
     },
-    sources: [{ label: 'Internet Society, Brief History of the Internet', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/' }],
+    sources: [{ label: { en: 'Internet Society, Brief History of the Internet', es: 'Internet Society, breve historia de Internet' }, url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/' }],
   },
   {
     id: 'macintosh',
@@ -522,18 +524,18 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'The first version of Microsoft Windows brought a graphical interface to IBM-compatible PCs.',
       es: 'La primera versión de Microsoft Windows llevó la interfaz gráfica al PC compatible.',
     },
-    sources: [{ label: 'Computer History Museum, Software & Languages timeline', url: 'https://www.computerhistory.org/timeline/software-languages/' }],
+    sources: [{ label: { en: 'Computer History Museum, Software & Languages timeline', es: 'Museo de Historia de la Computación, cronología de software y lenguajes' }, url: 'https://www.computerhistory.org/timeline/software-languages/' }],
   },
   {
     id: 'world-wide-web',
     chapter: 'digital',
     year: y('1989–1991'),
-    title: { en: 'The World Wide Web', es: 'La World Wide Web' },
+    title: { en: 'The World Wide Web', es: 'La Web' },
     text: {
       en: 'At CERN, Tim Berners-Lee proposed the Web in March 1989. The first web server ran on a NeXT computer, and the internet became something anyone could browse.',
       es: 'En el CERN, Tim Berners-Lee propuso la Web en marzo de 1989. El primer servidor web funcionó en un computador NeXT, e Internet se volvió algo que cualquiera podía recorrer.',
     },
-    sources: [CHM(1990), { label: 'W3C, History', url: 'https://www.w3.org/History.html' }],
+    sources: [CHM(1990), { label: { en: 'W3C, History', es: 'W3C, historia' }, url: 'https://www.w3.org/History.html' }],
     featured: true,
   },
   {
@@ -571,7 +573,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       {
-        label: 'Motorola Solutions, Cell phone development',
+        label: { en: 'Motorola Solutions, Cell phone development', es: 'Motorola Solutions, desarrollo del teléfono móvil' },
         url: 'https://www.motorolasolutions.com/en_us/about/company-overview/history/explore-motorola-heritage/cell-phone-development.html',
       },
     ],
@@ -586,7 +588,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'IEEE 802.11, the first wireless local area network standard, cut the cable at home and at work.',
       es: 'IEEE 802.11, el primer estándar de red local inalámbrica, eliminó el cable en casas y oficinas.',
     },
-    sources: [{ label: 'IEEE, The evolution of Wi-Fi', url: 'https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/' }],
+    sources: [{ label: { en: 'IEEE, The evolution of Wi-Fi', es: 'IEEE, la evolución del wifi' }, url: 'https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/' }],
   },
   {
     id: 'internet-of-things',
@@ -597,7 +599,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Kevin Ashton coined the phrase for everyday objects connected to the network.',
       es: 'Kevin Ashton acuñó la expresión para los objetos cotidianos conectados a la red.',
     },
-    sources: [{ label: 'RFID Journal, That “Internet of Things” Thing', url: 'https://www.rfidjournal.com/that-internet-of-things-thing' }],
+    sources: [{ label: { en: 'RFID Journal, That “Internet of Things” Thing', es: 'RFID Journal, artículo de Kevin Ashton sobre el Internet de las cosas' }, url: 'https://www.rfidjournal.com/that-internet-of-things-thing' }],
   },
   {
     id: 'facebook',
@@ -608,7 +610,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'The launch of Facebook. Social networks became a mass medium.',
       es: 'Se lanzó Facebook. Las redes sociales se convirtieron en un medio de masas.',
     },
-    sources: [{ label: 'Meta, Company info', url: 'https://about.fb.com/company-info/' }],
+    sources: [{ label: { en: 'Meta, Company info', es: 'Meta, información de la empresa' }, url: 'https://about.fb.com/company-info/' }],
   },
   {
     id: 'amazon-s3',
@@ -619,7 +621,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Storage on demand, paid for by use: the beginning of commercial cloud computing.',
       es: 'Almacenamiento bajo demanda, pagado por uso: el inicio de la computación en la nube comercial.',
     },
-    sources: [{ label: 'AWS, Announcing Amazon S3 (2006)', url: 'https://aws.amazon.com/about-aws/whats-new/2006/03/13/announcing-amazon-s3---simple-storage-service/' }],
+    sources: [{ label: { en: 'AWS, Announcing Amazon S3 (2006)', es: 'AWS, anuncio de Amazon S3 (2006)' }, url: 'https://aws.amazon.com/about-aws/whats-new/2006/03/13/announcing-amazon-s3---simple-storage-service/' }],
   },
   {
     id: 'iphone',
@@ -628,9 +630,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'The iPhone', es: 'El iPhone' },
     text: {
       en: 'On 9 January 2007 Apple introduced a phone built around a multi-touch screen, defining the shape of the modern smartphone.',
-      es: 'El 9 de enero de 2007, Apple presentó un teléfono construido alrededor de una pantalla multitáctil, que definió la forma del smartphone moderno.',
+      es: 'El 9 de enero de 2007, Apple presentó un teléfono construido alrededor de una pantalla multitáctil, que definió la forma del teléfono inteligente moderno.',
     },
-    sources: [{ label: 'Apple Newsroom, 9 January 2007', url: 'https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/' }, CHM(2007)],
+    sources: [{ label: { en: 'Apple Newsroom, 9 January 2007', es: 'Sala de prensa de Apple, 9 de enero de 2007' }, url: 'https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/' }, CHM(2007)],
     featured: true,
   },
   {
@@ -640,9 +642,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'Android', es: 'Android' },
     text: {
       en: 'On 23 September 2008, T-Mobile announced the first phone running Android, and the smartphone began to spread worldwide.',
-      es: 'El 23 de septiembre de 2008, T-Mobile anunció el primer teléfono con Android, y el smartphone empezó a extenderse por todo el mundo.',
+      es: 'El 23 de septiembre de 2008, T-Mobile anunció el primer teléfono con Android, y el teléfono inteligente empezó a extenderse por todo el mundo.',
     },
-    sources: [{ label: 'Google Blog, 23 September 2008', url: 'https://googleblog.blogspot.com/2008/09/first-android-powered-phone.html' }],
+    sources: [{ label: { en: 'Google Blog, 23 September 2008', es: 'Blog de Google, 23 de septiembre de 2008' }, url: 'https://googleblog.blogspot.com/2008/09/first-android-powered-phone.html' }],
   },
   {
     id: 'imt-2020',
@@ -655,7 +657,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       {
-        label: 'ITU, 26 November 2020',
+        label: { en: 'ITU, 26 November 2020', es: 'UIT, 26 de noviembre de 2020' },
         url: 'https://www.itu.int/en/mediacentre/Pages/pr26-2020-evaluation-global-affirmation-imt-2020-5g.aspx',
       },
     ],
@@ -671,7 +673,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Warren McCulloch and Walter Pitts described the neuron as a logical unit: the first mathematical model of a neural network.',
       es: 'Warren McCulloch y Walter Pitts describieron la neurona como una unidad lógica: el primer modelo matemático de red neuronal.',
     },
-    sources: [{ label: 'Bulletin of Mathematical Biophysics', url: 'https://link.springer.com/article/10.1007/BF02478259' }],
+    sources: [{ label: same('Bulletin of Mathematical Biophysics'), url: 'https://link.springer.com/article/10.1007/BF02478259' }],
   },
   {
     id: 'turing-test',
@@ -680,7 +682,7 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'Can machines think?', es: '¿Pueden pensar las máquinas?' },
     text: {
       en: 'In Computing Machinery and Intelligence, Alan Turing proposed a test to approach the question.',
-      es: 'En Computing Machinery and Intelligence, Alan Turing propuso una prueba para abordar la pregunta.',
+      es: 'En Maquinaria computacional e inteligencia, Alan Turing propuso una prueba para abordar la pregunta.',
     },
     sources: [MACTUTOR('Turing', 'Biographies/Turing')],
   },
@@ -693,7 +695,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'A conference at Dartmouth established the term “artificial intelligence”, and with it a new field of research.',
       es: 'Una conferencia en Dartmouth consolidó el término «inteligencia artificial» y, con él, un nuevo campo de investigación.',
     },
-    sources: [{ label: 'Dartmouth, Artificial Intelligence coined at Dartmouth', url: 'https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth' }],
+    sources: [{ label: { en: 'Dartmouth, Artificial Intelligence coined at Dartmouth', es: 'Dartmouth, el origen del término «inteligencia artificial»' }, url: 'https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth' }],
   },
   {
     id: 'perceptron',
@@ -702,9 +704,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'The perceptron', es: 'El perceptrón' },
     text: {
       en: 'Frank Rosenblatt built a neural network that could learn from examples, a direct ancestor of deep learning.',
-      es: 'Frank Rosenblatt construyó una red neuronal capaz de aprender de ejemplos, antecesora directa del deep learning.',
+      es: 'Frank Rosenblatt construyó una red neuronal capaz de aprender de ejemplos, antecesora directa del aprendizaje profundo.',
     },
-    sources: [{ label: 'Cornell Chronicle', url: 'https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon' }],
+    sources: [{ label: same('Cornell Chronicle'), url: 'https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon' }],
     image: 'perceptron',
     featured: true,
   },
@@ -717,7 +719,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Rumelhart, Hinton and Williams published in Nature a way to train networks with several layers effectively.',
       es: 'Rumelhart, Hinton y Williams publicaron en Nature una forma eficaz de entrenar redes de varias capas.',
     },
-    sources: [{ label: 'Nature 323, 533', url: 'https://www.nature.com/articles/323533a0' }],
+    sources: [{ label: same('Nature 323, 533'), url: 'https://www.nature.com/articles/323533a0' }],
   },
   {
     id: 'deep-blue',
@@ -726,9 +728,9 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'Deep Blue', es: 'Deep Blue' },
     text: {
       en: 'IBM’s Deep Blue won a match against world chess champion Garry Kasparov.',
-      es: 'Deep Blue, de IBM, ganó un match al campeón mundial de ajedrez Garri Kaspárov.',
+      es: 'Deep Blue, de IBM, ganó un encuentro al campeón mundial de ajedrez Garri Kaspárov.',
     },
-    sources: [CHM(1997), { label: 'IBM, Deep Blue', url: 'https://www.ibm.com/history/deep-blue' }],
+    sources: [CHM(1997), { label: same('IBM, Deep Blue'), url: 'https://www.ibm.com/history/deep-blue' }],
   },
   {
     id: 'alexnet',
@@ -737,11 +739,11 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'AlexNet', es: 'AlexNet' },
     text: {
       en: 'A convolutional network won the ImageNet challenge by a wide margin, and the deep learning era began.',
-      es: 'Una red convolucional ganó el desafío ImageNet por un amplio margen y empezó la era del deep learning.',
+      es: 'Una red convolucional ganó el desafío ImageNet por un amplio margen y empezó la era del aprendizaje profundo.',
     },
     sources: [
-      { label: 'NeurIPS 2012', url: 'https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks' },
-      { label: 'Computer History Museum, AlexNet', url: 'https://computerhistory.org/blog/chm-releases-alexnet-source-code/' },
+      { label: same('NeurIPS 2012'), url: 'https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks' },
+      { label: { en: 'Computer History Museum, AlexNet', es: 'Museo de Historia de la Computación, AlexNet' }, url: 'https://computerhistory.org/blog/chm-releases-alexnet-source-code/' },
     ],
   },
   {
@@ -753,7 +755,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Ian Goodfellow and colleagues set two networks against each other to generate new data, a foundation of image generation.',
       es: 'Ian Goodfellow y su equipo enfrentaron dos redes para generar datos nuevos, una de las bases de la generación de imágenes.',
     },
-    sources: [{ label: 'arXiv:1406.2661', url: 'https://arxiv.org/abs/1406.2661' }],
+    sources: [{ label: same('arXiv:1406.2661'), url: 'https://arxiv.org/abs/1406.2661' }],
   },
   {
     id: 'alphago',
@@ -762,23 +764,23 @@ export const MILESTONES: readonly Milestone[] = [
     title: { en: 'AlphaGo', es: 'AlphaGo' },
     text: {
       en: 'In March 2016, AlphaGo faced Lee Sedol in a five-game match of Go.',
-      es: 'En marzo de 2016, AlphaGo se enfrentó a Lee Sedol en un match de go a cinco partidas.',
+      es: 'En marzo de 2016, AlphaGo se enfrentó a Lee Sedol en un encuentro de go a cinco partidas.',
     },
     sources: [
-      { label: 'Google Blog, 8 March 2016', url: 'https://blog.google/technology/ai/alphagos-ultimate-challenge/' },
-      { label: 'Nature 529', url: 'https://www.nature.com/articles/nature16961' },
+      { label: { en: 'Google Blog, 8 March 2016', es: 'Blog de Google, 8 de marzo de 2016' }, url: 'https://blog.google/technology/ai/alphagos-ultimate-challenge/' },
+      { label: same('Nature 529'), url: 'https://www.nature.com/articles/nature16961' },
     ],
   },
   {
     id: 'transformer',
     chapter: 'intelligence',
     year: y('2017'),
-    title: { en: 'Attention Is All You Need', es: 'Attention Is All You Need' },
+    title: { en: 'Attention Is All You Need', es: 'La atención es todo lo que necesitas' },
     text: {
       en: 'Researchers proposed the Transformer, a neural network architecture based on attention. It became the foundation of today’s language models.',
       es: 'Un equipo de investigación propuso el Transformer, una arquitectura de red neuronal basada en la atención. Se convirtió en la base de los modelos de lenguaje actuales.',
     },
-    sources: [{ label: 'arXiv:1706.03762', url: 'https://arxiv.org/abs/1706.03762' }],
+    sources: [{ label: same('arXiv:1706.03762'), url: 'https://arxiv.org/abs/1706.03762' }],
     featured: true,
   },
   {
@@ -790,7 +792,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Released to the public on 30 November 2022, it brought generative AI to a mass audience.',
       es: 'Lanzado al público el 30 de noviembre de 2022, llevó la IA generativa al gran público.',
     },
-    sources: [{ label: 'OpenAI, Introducing ChatGPT', url: 'https://openai.com/index/chatgpt/' }],
+    sources: [{ label: { en: 'OpenAI, Introducing ChatGPT', es: 'OpenAI, presentación de ChatGPT' }, url: 'https://openai.com/index/chatgpt/' }],
   },
   {
     id: 'gpt-4',
@@ -801,7 +803,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'GPT-4 accepted both text and images as input, a step towards general multimodal AI.',
       es: 'GPT-4 aceptaba texto e imágenes como entrada, un paso hacia una IA multimodal general.',
     },
-    sources: [{ label: 'arXiv:2303.08774', url: 'https://arxiv.org/abs/2303.08774' }],
+    sources: [{ label: same('arXiv:2303.08774'), url: 'https://arxiv.org/abs/2303.08774' }],
   },
   {
     id: 'nobel-2024',
@@ -813,8 +815,8 @@ export const MILESTONES: readonly Milestone[] = [
       es: 'El de Física fue para John Hopfield y Geoffrey Hinton por su trabajo en redes neuronales. El de Química, para David Baker, Demis Hassabis y John Jumper por el diseño y la predicción de proteínas.',
     },
     sources: [
-      { label: 'Nobel Prize in Physics 2024', url: 'https://www.nobelprize.org/prizes/physics/2024/summary/' },
-      { label: 'Nobel Prize in Chemistry 2024', url: 'https://www.nobelprize.org/prizes/chemistry/2024/summary/' },
+      { label: { en: 'Nobel Prize in Physics 2024', es: 'Premio Nobel de Física 2024' }, url: 'https://www.nobelprize.org/prizes/physics/2024/summary/' },
+      { label: { en: 'Nobel Prize in Chemistry 2024', es: 'Premio Nobel de Química 2024' }, url: 'https://www.nobelprize.org/prizes/chemistry/2024/summary/' },
     ],
   },
 
@@ -828,7 +830,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Google published a calculation on its Sycamore processor that it described as beyond the reach of classical supercomputers.',
       es: 'Google publicó un cálculo en su procesador Sycamore que describió como fuera del alcance de los supercomputadores clásicos.',
     },
-    sources: [{ label: 'Nature 574, 505', url: 'https://www.nature.com/articles/s41586-019-1666-5' }],
+    sources: [{ label: same('Nature 574, 505'), url: 'https://www.nature.com/articles/s41586-019-1666-5' }],
   },
   {
     id: 'willow',
@@ -839,7 +841,7 @@ export const MILESTONES: readonly Milestone[] = [
       en: 'Google presented Willow, a quantum chip built to advance quantum error correction.',
       es: 'Google presentó Willow, un chip cuántico creado para avanzar en la corrección de errores cuánticos.',
     },
-    sources: [{ label: 'Google Blog, Willow', url: 'https://blog.google/technology/research/google-willow-quantum-chip/' }],
+    sources: [{ label: { en: 'Google Blog, Willow', es: 'Blog de Google, Willow' }, url: 'https://blog.google/technology/research/google-willow-quantum-chip/' }],
   },
   {
     id: 'post-quantum',
@@ -852,7 +854,7 @@ export const MILESTONES: readonly Milestone[] = [
     },
     sources: [
       {
-        label: 'NIST, August 2024',
+        label: { en: 'NIST, August 2024', es: 'NIST, agosto de 2024' },
         url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards',
       },
     ],

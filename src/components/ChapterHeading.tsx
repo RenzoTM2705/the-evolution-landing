@@ -15,7 +15,7 @@ export function ChapterHeading({ chapter, headingId }: Props) {
   return (
     <header className="grid gap-6">
       <h2 id={headingId} className="display display-fit uppercase text-ink">
-        {chapter.title}
+        {pick(chapter.title)}
       </h2>
       <p className="tabular text-step-1 text-muted">
         <span className="sr-only">

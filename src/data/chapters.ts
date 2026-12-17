@@ -2,14 +2,14 @@ import type { EraId } from './eras'
 import type { Localized } from '../i18n/types'
 
 /**
- * Chapter structure. Brand titles stay in English in both languages
- * (docs/TECHNICAL_ARCHITECTURE.md §9). Periods come from docs/HISTORY_RESEARCH.md.
+ * Chapter structure. Every visible text follows the selected language
+ * (no mixing). Periods come from docs/HISTORY_RESEARCH.md.
  */
 export interface Chapter {
   id: EraId
   /** Sequence number: chapters are a real chronological sequence. */
   number: number
-  title: string
+  title: Localized
   period: Localized
   intro: Localized
 }
@@ -18,7 +18,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'origin',
     number: 1,
-    title: 'The Origin',
+    title: { en: 'The Origin', es: 'El origen' },
     period: { en: 'Antiquity – 1936', es: 'Antigüedad – 1936' },
     intro: {
       en: 'Before machines, there were symbols and tools: a place-value system in base 60, the abacus, the zero. Then came gears that could add, cards that could instruct a loom, and an engine that was designed to be programmed.',
@@ -28,7 +28,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'machines',
     number: 2,
-    title: 'The Machines',
+    title: { en: 'The Machines', es: 'Las máquinas' },
     period: { en: '1941 – 1971', es: '1941 – 1971' },
     intro: {
       en: 'Relays gave way to vacuum tubes, tubes to transistors, transistors to integrated circuits. In thirty years the computer went from filling a room to fitting its processor on a single chip.',
@@ -38,7 +38,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'digital',
     number: 3,
-    title: 'The Digital Revolution',
+    title: { en: 'The Digital Revolution', es: 'La revolución digital' },
     period: { en: '1968 – 1993', es: '1968 – 1993' },
     intro: {
       en: 'The mouse, windows and networks left the laboratory. Computers reached desks, homes and schools, and a proposal written at CERN turned the internet into a web anyone could browse.',
@@ -48,7 +48,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'connected',
     number: 4,
-    title: 'The Connected World',
+    title: { en: 'The Connected World', es: 'El mundo conectado' },
     period: { en: '1973 – 2020', es: '1973 – 2020' },
     intro: {
       en: 'The phone left the wall, then became a computer. Wireless networks, social platforms and the cloud made being connected the default state of everyday life.',
@@ -58,7 +58,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'intelligence',
     number: 5,
-    title: 'The Intelligence Era',
+    title: { en: 'The Intelligence Era', es: 'La era de la inteligencia' },
     period: { en: '1943 – 2024', es: '1943 – 2024' },
     intro: {
       en: 'The idea of a machine that learns is as old as the electronic computer. It took decades of research, data and computing power for neural networks to see, translate, play and write.',
@@ -68,7 +68,7 @@ export const CHAPTERS: readonly Chapter[] = [
   {
     id: 'next',
     number: 6,
-    title: 'What Comes Next?',
+    title: { en: 'What Comes Next?', es: '¿Qué viene después?' },
     period: { en: '2019 →', es: '2019 →' },
     intro: {
       en: 'Quantum processors, new forms of encryption, interfaces we have not yet imagined. The questions are open, and so is the story.',

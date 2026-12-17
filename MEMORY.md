@@ -24,6 +24,7 @@
 - Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
 
 ## Preferencias de colaboración
+- Idioma: nunca mezclar inglés y español en la página; todo sigue el selector EN/ES (marca, capítulos y nombres de instituciones incluidos).
 - Imágenes: solo dominio público o CC0 (decisión del propietario, Phase 3).
 - Respuestas en español. Desde Phase 1, ramas y commits en español (con prefijos convencionales).
 - Preferir cambios pequeños y explicaciones claras.

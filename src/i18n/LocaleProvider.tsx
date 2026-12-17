@@ -20,6 +20,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    document.title = DICTIONARIES[locale].documentTitle
+    document.querySelector('meta[name="description"]')?.setAttribute('content', DICTIONARIES[locale].hero.subtitle)
   }, [locale])
 
   const setLocale = useCallback((next: Locale) => {

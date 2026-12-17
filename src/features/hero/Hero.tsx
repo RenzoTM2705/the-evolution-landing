@@ -62,7 +62,7 @@ export function Hero() {
           className="display text-display uppercase"
           style={{ '--display-wdth': 100, '--display-wght': 700 } as React.CSSProperties}
         >
-          The Evolution
+          {t.brand}
         </h1>
         <p data-hero-sub className="measure text-step-1 text-muted">{t.hero.subtitle}</p>
       </div>

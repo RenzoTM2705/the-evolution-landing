@@ -9,7 +9,7 @@ import { useLocale } from '../../i18n/useLocale'
  * the history the reader is; each mark jumps to its chapter.
  */
 export function TimelineRail({ activeId }: { activeId: string | null }) {
-  const { t } = useLocale()
+  const { t, pick } = useLocale()
   const { scrollToId } = useScroll()
   const fill = useRef<HTMLSpanElement>(null)
 
@@ -48,7 +48,7 @@ export function TimelineRail({ activeId }: { activeId: string | null }) {
                   type="button"
                   onClick={() => scrollToId(chapter.id)}
                   aria-current={current ? 'location' : undefined}
-                  aria-label={`${t.rail.goTo} ${chapter.number}: ${chapter.title}`}
+                  aria-label={`${t.rail.goTo} ${chapter.number}: ${pick(chapter.title)}`}
                   className="group flex min-h-11 items-center gap-3"
                 >
                   <span

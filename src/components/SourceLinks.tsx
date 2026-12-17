@@ -3,7 +3,7 @@ import { useLocale } from '../i18n/useLocale'
 
 /** The verifiable sources of a milestone, as external links. */
 export function SourceLinks({ sources }: { sources: Milestone['sources'] }) {
-  const { t } = useLocale()
+  const { t, pick } = useLocale()
   return (
     <p className="text-step--1 text-muted">
       {sources.length > 1 ? t.sources : t.source}:{' '}
@@ -16,7 +16,7 @@ export function SourceLinks({ sources }: { sources: Milestone['sources'] }) {
             rel="noreferrer"
             className="text-ink underline decoration-muted underline-offset-4 hover:decoration-accent"
           >
-            {source.label}
+            {pick(source.label)}
           </a>
         </span>
       ))}

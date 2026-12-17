@@ -54,7 +54,7 @@ export function ChapterSection({ chapter }: { chapter: Chapter }) {
           seg.kind === 'exhibit' ? (
             <Exhibit key={seg.milestone.id} milestone={seg.milestone} flip={seg.flip} />
           ) : (
-            <Chronology key={seg.milestones[0]!.id} milestones={seg.milestones} label={t.chronology(chapter.title)} />
+            <Chronology key={seg.milestones[0]!.id} milestones={seg.milestones} label={t.chronology(pick(chapter.title))} />
           ),
         )}
       </div>

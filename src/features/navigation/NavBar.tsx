@@ -99,7 +99,7 @@ export function NavBar({ activeId }: Props) {
           className="display min-h-11 content-center whitespace-nowrap text-step-0 text-ink"
           style={{ '--display-wdth': 120, '--display-wght': 600 } as React.CSSProperties}
         >
-          The Evolution
+          {t.brand}
         </a>
 
         <ul className="hidden items-center lg:flex">
@@ -158,7 +158,7 @@ export function NavBar({ activeId }: Props) {
                 className="group grid w-full gap-1 py-3 text-left"
               >
                 <span className="display text-step-2 uppercase text-ink group-hover:text-accent group-aria-[current=location]:text-accent">
-                  {chapter.title}
+                  {pick(chapter.title)}
                 </span>
                 <span className="tabular text-step--1 text-muted">{pick(chapter.period)}</span>
               </button>
