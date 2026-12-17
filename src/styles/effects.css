@@ -1,0 +1,109 @@
+/*
+ * Custom visual effects that are not practical with Tailwind utilities.
+ * Phase 1: film grain overlay. CRT / interference effects arrive in Phase 2.
+ */
+
+.film-grain-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-grain {
+    animation: grain-shift 0.9s steps(6) infinite;
+  }
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Pending image slot: identified placeholder, never mistaken for a real asset. */
+.image-pending {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 14px,
+    color-mix(in oklab, var(--muted) 14%, transparent) 14px 15px
+  );
+}
+
+/*
+ * Phase 4 — THE ORIGIN horizontal chronology (desktop with motion only).
+ * Unlayered on purpose: it must override the list's responsive utilities.
+ */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .horizontal-chronology {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    /* Fade only the gutter before the first entry, so its text is never dimmed at rest. */
+    mask-image: linear-gradient(to right, transparent 0, #000 2.5rem, #000 92%, transparent 100%);
+  }
+  .horizontal-chronology ol {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5rem;
+    width: max-content;
+    margin-left: 0;
+    padding-left: 3rem;
+    /* Lets the last entry travel to the centre of the viewport before the pin ends. */
+    padding-right: calc(50vw - 12rem);
+  }
+  .horizontal-chronology li {
+    width: 24rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .horizontal-chronology li > p[aria-hidden] {
+    font-size: var(--text-step-3);
+  }
+}
+
+/* Phase 4 — THE MACHINES component assembly. Static grid by default; stacked stage when pinned. */
+.component-assembly {
+  display: grid;
+  gap: 3rem;
+}
+.component-assembly__stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .component-assembly {
+    min-height: 100svh;
+    align-content: center;
+  }
+  .component-assembly__stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: 60svh;
+  }
+  .component-assembly__stage {
+    grid-area: 1 / 1;
+  }
+}
+
+/* Phase 4 — THE DIGITAL REVOLUTION monitor: only where it can be pinned. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .crt-sequence {
+    display: grid;
+  }
+}

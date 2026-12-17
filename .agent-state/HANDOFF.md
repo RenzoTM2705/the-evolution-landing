@@ -1,56 +1,41 @@
 # HANDOFF.md
 
-> Traspaso entre modelos, agentes o sesiones. El siguiente agente debe poder continuar leyendo este archivo y el estado real del repositorio, sin recorrer todo el historial. No es un changelog: incluye solo lo necesario para continuar.
-
 ## Objetivo de la transferencia
 
-`[por qué se transfiere y qué debe lograr el siguiente agente]`
+Permitir que cualquier sesión publique el proyecto (GitHub + Vercel) o continúe su mantenimiento.
 
 ## Estado real del proyecto
 
-`[fase, qué funciona, qué está roto, qué está sin verificar]`
+Phases 0–5 aprobadas; Phase 6 (QA final) completada en `develop`, pendiente de aprobación. **Sin remoto Git y sin despliegue**: ambos requieren autorización explícita del propietario. `main` solo tiene el commit inicial.
 
 ## Cambios realizados
 
-- `[cambio relevante, con archivo y propósito]`
-
-## Archivos modificados
-
-| Archivo | Estado | Notas |
-|---|---|---|
-| `[ruta]` | `[nuevo/modificado/borrado]` | `[detalle]` |
+- Phases 1–3: base, intro cinematográfica (Three.js, audio sintetizado), contenido editorial (68 hitos EN/ES, 6 imágenes PD/CC0).
+- Phase 4: momento orquestado por capítulo (ver `docs/ANIMATION_PLAN.md` §7).
+- Phase 5: Playwright (5 perfiles + `solo`), rendimiento (LCP 1,6–1,8 s con CPU 4× + 4G), accesibilidad (axe sin violaciones).
+- Corrección posterior: raíl sincronizado por tramos y animaciones que terminan con el elemento centrado.
+- Phase 6: metadatos Open Graph/Twitter, imagen para compartir, `robots.txt`/`sitemap.xml` generados en build (`SITE_URL` o dominio de Vercel), 404 propia, `vercel.json` (CSP, HSTS, caché), CI de GitHub, README de despliegue.
 
 ## Decisiones técnicas
 
-- `[decisión] — [motivo] — [consecuencia]`
+Ver `CONTEXT.md` → «Decisiones técnicas».
 
 ## Problemas conocidos
 
-- `[síntoma] — [causa raíz si se conoce] — [estado]`
+- Timelapse integrado (720p); falta registrar la herramienta de IA y sus términos en `docs/ASSET_SOURCES.md`.
+- Sin prueba con lector de pantalla real (NVDA) ni en móvil físico.
+- Picos de ~13 ms por paso de scroll en transiciones de era (variables en `:root`); revisar en dispositivo real.
+- La intro completa bloquea el WebGL por software (SwiftShader) en headless; las pruebas usan GPU.
+- Vercel usará la versión de pnpm compatible con `lockfileVersion: '9.0'`; verificar la primera build.
 
 ## Pruebas ejecutadas y resultados
 
-| Comando | Resultado | Notas |
-|---|---|---|
-| `[comando real]` | `[OK / fallo / no ejecutado]` | `[motivo]` |
+Ver `.agent-state/QA_REPORT.md`. `pnpm test:e2e`, lint, typecheck y build en verde; 86/86 enlaces externos responden 200; `pnpm audit` sin vulnerabilidades; sin secretos en el repo ni en `dist/`.
 
-## Próxima acción concreta
+## Próxima acción
 
-`[paso siguiente, con archivo o comando]`
+Con autorización: crear el repositorio en GitHub (cuenta del propietario), hacer push de `main` y `develop`, crear el proyecto en Vercel, desplegar y verificar en producción (cabeceras, 404, OG, robots/sitemap, intro).
 
-## Restricciones para el siguiente agente
+## Restricciones
 
-- `[decisión pendiente de aprobación, dependencia, límite de alcance]`
-
-## Contexto mínimo a leer
-
-- `AGENTS.md`
-- `.agent-state/CURRENT_TASK.md`
-- `CONTEXT.md` y `MEMORY.md`
-- `[archivos técnicos concretos]`
-
-## Firma
-
-- Fecha: `[YYYY-MM-DD]`
-- Transferido por: `[agente/modelo]`
-- Recibido por: `[agente/modelo]`
+Ver `AGENTS.md`: commits y ramas en español, sin atribución a IA, push y deploy solo con autorización.
