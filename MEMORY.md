@@ -45,7 +45,7 @@
 - Hecho en Phase 6: metadatos y OG, robots/sitemap en build, 404 propia, `vercel.json` con CSP/HSTS/caché (replicado en `vite preview`), CI de GitHub.
 - Timelapse integrado: duración leída al precargar; horizonte HTML que baja del 50 % al 78 %.
 - Repositorio aprobado: `the-evolution-landing` (público, cuenta del propietario).
-- Próximo: publicar en GitHub y desplegar en Vercel solo con autorización explícita. Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
+- Publicado: GitHub `RenzoTM2705/the-evolution-landing` y https://the-evolution-landing.vercel.app (push a `main` despliega). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento
