@@ -33,7 +33,7 @@ PHASE 0 — Discovery & Planning: planificación técnica y creativa de THE EVOL
 
 ## Próxima acción
 
-Tras la aprobación: crear `feat/phase-1-foundation` desde `develop` y ejecutar el scaffold (ver `docs/IMPLEMENTATION_ROADMAP.md`).
+Tras la aprobación: crear `feat/fase-1-base` desde `develop` y ejecutar el scaffold (ver `docs/IMPLEMENTATION_ROADMAP.md`).
 
 ## Bloqueos y decisiones pendientes
 

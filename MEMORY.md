@@ -23,7 +23,7 @@
 - Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
 
 ## Preferencias de colaboración
-- Respuestas en español; commits en inglés (Conventional Commits).
+- Respuestas en español. Desde Phase 1, ramas y commits en español (con prefijos convencionales).
 - Preferir cambios pequeños y explicaciones claras.
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
