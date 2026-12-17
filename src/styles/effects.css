@@ -42,3 +42,65 @@
     color-mix(in oklab, var(--muted) 14%, transparent) 14px 15px
   );
 }
+
+/*
+ * Phase 4 — THE ORIGIN horizontal chronology (desktop with motion only).
+ * Unlayered on purpose: it must override the list's responsive utilities.
+ */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .horizontal-chronology {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 92%, transparent 100%);
+  }
+  .horizontal-chronology ol {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5rem;
+    width: max-content;
+    margin-left: 0;
+    padding-right: 30vw;
+  }
+  .horizontal-chronology li {
+    width: 24rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .horizontal-chronology li > p[aria-hidden] {
+    font-size: var(--text-step-3);
+  }
+}
+
+/* Phase 4 — THE MACHINES component assembly. Static grid by default; stacked stage when pinned. */
+.component-assembly {
+  display: grid;
+  gap: 3rem;
+}
+.component-assembly__stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.5rem;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .component-assembly {
+    min-height: 100svh;
+    align-content: center;
+  }
+  .component-assembly__stages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: 60svh;
+  }
+  .component-assembly__stage {
+    grid-area: 1 / 1;
+  }
+}
+
+/* Phase 4 — THE DIGITAL REVOLUTION monitor: only where it can be pinned. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .crt-sequence {
+    display: grid;
+  }
+}

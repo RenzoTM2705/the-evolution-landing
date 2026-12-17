@@ -76,7 +76,13 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     target.focus({ preventScroll: true })
   }, [])
 
-  const value = useMemo(() => ({ scrollToId }), [scrollToId])
+  const scrollToY = useCallback((y: number) => {
+    const lenis = lenisRef.current
+    if (lenis) lenis.scrollTo(y, { duration: 1 })
+    else window.scrollTo({ top: y, behavior: 'auto' })
+  }, [])
+
+  const value = useMemo(() => ({ scrollToId, scrollToY }), [scrollToId, scrollToY])
 
   return <ScrollContext value={value}>{children}</ScrollContext>
 }

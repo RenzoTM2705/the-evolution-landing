@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 3 — Editorial Experience (completada, pendiente de aprobación). Phases 0–2 aprobadas.
+PHASE 4 — Advanced Motion Design (completada, pendiente de aprobación). Phases 0–3 aprobadas.
 
 ## Estado
 
@@ -19,9 +19,18 @@ PHASE 3 — Editorial Experience (completada, pendiente de aprobación). Phases 
 ## Trabajo pendiente
 
 - [x] Phase 3: 68 hitos EN/ES verificados, piezas destacadas, cronologías, 6 imágenes PD/CC0, créditos.
-- [ ] Aprobación de Phase 3.
-- [ ] Phase 4 — Advanced Motion Design (rama `feat/fase-4-animacion`).
+- [x] Phase 3 aprobada; corrección de idioma único (`fix/idioma-unico`).
+- [x] Phase 4: momentos orquestados por capítulo, ejes tipográficos con scroll, revelado de imágenes, salida del hero, NeuralField WebGL, cierre con Replay.
+- [ ] Aprobación de Phase 4.
+- [ ] Phase 5 — Performance & Accessibility.
+- [ ] Probar movimiento reducido real (no se puede emular en el panel) y fps en dispositivo físico.
 - [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
+
+## Archivos afectados (Phase 4)
+
+- `src/animation/chapterMotion.ts` (ejes tipográficos, años, imágenes, salida del hero), `src/animation/gsap.ts` (`window.__scrollTrigger` solo en dev).
+- `src/features/chapters/HorizontalChronology.tsx` (El origen), `moments/ChapterMoment.tsx`, `ComponentAssembly.tsx` (Las máquinas), `CrtSequence.tsx` (Digital), `ConnectedNetwork.tsx` (Conectado), `IntelligenceNetwork.tsx` + `neuralLayout.ts` (Inteligencia), `Closing.tsx` (cierre).
+- `src/three/neural/NeuralField.ts` (chunk diferido), `src/features/intro/StaticNoise.tsx` (pausa fuera de pantalla), `src/app/providers/ScrollProvider.tsx` (`scrollToY`), `src/styles/effects.css`.
 
 ## Archivos afectados (Phase 3)
 

@@ -55,7 +55,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-[78%] h-px bg-ink/70 shadow-[0_0_60px_12px] shadow-ink/15"
       />
 
-      <div className="relative grid justify-items-center gap-8 text-center">
+      <div data-hero-content className="relative grid justify-items-center gap-8 text-center will-change-transform">
         <h1
           id="hero-title"
           data-hero-title

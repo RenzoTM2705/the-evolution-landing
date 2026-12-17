@@ -31,11 +31,12 @@
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 3 completada, pendiente de aprobación (Phases 0–2 aprobadas).
+- Fase: Phase 4 completada, pendiente de aprobación (Phases 0–3 aprobadas).
 - Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
 - Hecho en Phase 2: intro cinematográfica (preloader, habitación Three.js con TV CC0, estática por shader, cámara, marcador del timelapse, empalme con el hero), audio sintetizado, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog.
 - Hecho en Phase 3: 68 hitos EN/ES verificados, 14 piezas destacadas, 6 imágenes PD/CC0 (AVIF/WebP), créditos en el cierre.
-- Próximo: Phase 4 — Advanced Motion Design (rama `feat/fase-4-animacion`, tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
+- Hecho en Phase 4: un momento orquestado por capítulo (cronología horizontal, ensamblaje de componentes, monitor CRT, red conectada, NeuralField WebGL, cierre con Replay), ejes tipográficos con scroll, revelado de imágenes y salida del hero. 44 ScrollTriggers en escritorio, estables tras Replay y cambio de idioma.
+- Próximo: Phase 5 — Performance & Accessibility (tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento

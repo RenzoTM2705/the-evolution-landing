@@ -24,7 +24,7 @@ export function Exhibit({ milestone, flip }: { milestone: Milestone; flip: boole
         {image ? (
           <ArchivePicture image={image} sizes="(min-width: 768px) 55vw, 100vw" />
         ) : (
-          <p aria-hidden="true" className="display tabular leading-[0.85] text-accent [font-size:clamp(4.5rem,17vw,15rem)]">
+          <p aria-hidden="true" data-exhibit-year className="display tabular leading-[0.85] text-accent [font-size:clamp(4.5rem,17vw,15rem)]">
             {year}
           </p>
         )}

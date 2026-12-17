@@ -5,6 +5,8 @@ import { milestonesFor, type Milestone } from '../../data/milestones'
 import { useLocale } from '../../i18n/useLocale'
 import { Chronology } from './Chronology'
 import { Exhibit } from './Exhibit'
+import { HorizontalChronology } from './HorizontalChronology'
+import { ChapterMoment } from './moments/ChapterMoment'
 
 type Segment = { kind: 'exhibit'; milestone: Milestone; flip: boolean } | { kind: 'chronology'; milestones: Milestone[] }
 
@@ -49,10 +51,14 @@ export function ChapterSection({ chapter }: { chapter: Chapter }) {
 
       <p className="measure text-step-1 leading-relaxed text-ink md:ml-[25%]">{pick(chapter.intro)}</p>
 
+      <ChapterMoment chapter={chapter.id} />
+
       <div className="grid gap-24 md:gap-32">
-        {segment(milestonesFor(chapter.id)).map((seg) =>
+        {segment(milestonesFor(chapter.id)).map((seg, i) =>
           seg.kind === 'exhibit' ? (
             <Exhibit key={seg.milestone.id} milestone={seg.milestone} flip={seg.flip} />
+          ) : chapter.id === 'origin' && i === 1 ? (
+            <HorizontalChronology key={seg.milestones[0]!.id} milestones={seg.milestones} label={t.chronology(pick(chapter.title))} />
           ) : (
             <Chronology key={seg.milestones[0]!.id} milestones={seg.milestones} label={t.chronology(pick(chapter.title))} />
           ),

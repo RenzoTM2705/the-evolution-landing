@@ -1,4 +1,5 @@
 import { lazy, Suspense, useRef } from 'react'
+import { setupChapterMotion } from '../animation/chapterMotion'
 import { setupEraTransitions } from '../animation/eraTransitions'
 import { useGSAP } from '../animation/gsap'
 import { CHAPTERS } from '../data/chapters'
@@ -29,6 +30,8 @@ export function Experience() {
       const sections = CHAPTERS.map((c) => ({ el: document.getElementById(c.id)!, era: c.id }))
       // The hero is monochrome (the intro ends on a white horizon), then history begins in sepia.
       setupEraTransitions(sections, 'next')
+      // Chapter-specific pins are created first by the chapters themselves (child effects run first).
+      setupChapterMotion(sections, 'next')
     },
     { scope: mainRef, dependencies: [locale], revertOnUpdate: true },
   )
