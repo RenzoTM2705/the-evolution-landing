@@ -64,6 +64,7 @@ Ninguna. Sitio estático sin secretos.
 | Solo imágenes de dominio público o CC0 | Decisión del propietario para evitar riesgos de copyright; sin obligaciones de atribución ni share-alike | 2026-12-17, Phase 3 |
 | Imágenes en `src/assets` con `import.meta.glob` y `srcset` AVIF/WebP | Hash en el nombre (caché larga) y anchos reales en el nombre del archivo | 2026-12-17, Phase 3 |
 | Fechas no confirmadas como periodos («Antigüedad», «Siglo IX»…) | No inventar años; mantener el hito si el hecho está verificado | 2026-12-17, Phase 3 |
+| Un solo idioma por vista: marca, capítulos, cierre, fuentes y créditos traducidos | Petición del propietario: no mezclar inglés y español | 2026-12-17, antes de Phase 4 |
 | Hitos destacados (`featured`) como piezas grandes; el resto agrupado en cronologías `<ol>` | Ritmo editorial sin tarjetas; la cronología es una secuencia real | 2026-12-17, Phase 3 |
 
 ## Requisitos no funcionales

@@ -24,7 +24,7 @@ export interface ArchiveImage {
   /** Short name, used in the credits list. */
   title: Localized
   alt: Localized
-  credit: { author: string; license: 'Public domain' | 'CC0'; url: string }
+  credit: { author: Localized; license: 'Public domain' | 'CC0'; url: string }
 }
 
 function srcset(name: string, ext: 'avif' | 'webp') {
@@ -70,7 +70,7 @@ export const IMAGES = {
       es: 'Tablilla babilónica de arcilla YBC 7289, con un cuadrado, sus dos diagonales y números cuneiformes',
     },
     {
-      author: 'A. Urcia, Yale Peabody Museum of Natural History',
+      author: { en: 'A. Urcia, Yale Peabody Museum of Natural History', es: 'A. Urcia, Museo Peabody de Historia Natural de Yale' },
       license: 'CC0',
       url: 'https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg',
     },
@@ -84,7 +84,7 @@ export const IMAGES = {
       es: 'Grabado de la máquina de calcular de Leibniz sobre un dibujo geométrico de su mecanismo',
     },
     {
-      author: 'Hermann Julius Meyer',
+      author: { en: 'Hermann Julius Meyer', es: 'Hermann Julius Meyer' },
       license: 'Public domain',
       url: 'https://commons.wikimedia.org/wiki/File:Leibniz_Stepped_Reckoner_drawing.png',
     },
@@ -95,10 +95,10 @@ export const IMAGES = {
     { en: 'Analytical Engine trial model', es: 'Modelo de prueba de la máquina analítica' },
     {
       en: 'Trial model of Babbage’s Analytical Engine: brass columns and gears on a wooden base, at the Science Museum, London',
-      es: 'Modelo de prueba de la máquina analítica de Babbage: columnas y engranajes de latón sobre una base de madera, en el Science Museum de Londres',
+      es: 'Modelo de prueba de la máquina analítica de Babbage: columnas y engranajes de latón sobre una base de madera, en el Museo de la Ciencia de Londres',
     },
     {
-      author: 'Daderot',
+      author: { en: 'Daderot', es: 'Daderot' },
       license: 'CC0',
       url: 'https://commons.wikimedia.org/wiki/File:Analytical_engine_trial_model,_Charles_Babbage,_1834-1871_-_Science_Museum,_London_-_DSC05565.jpg',
     },
@@ -109,7 +109,7 @@ export const IMAGES = {
     { en: 'Portrait of Ada Lovelace', es: 'Retrato de Ada Lovelace' },
     { en: 'Portrait of Ada Lovelace by Alfred Edward Chalon', es: 'Retrato de Ada Lovelace por Alfred Edward Chalon' },
     {
-      author: 'Alfred Edward Chalon',
+      author: { en: 'Alfred Edward Chalon', es: 'Alfred Edward Chalon' },
       license: 'Public domain',
       url: 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg',
     },
@@ -123,7 +123,7 @@ export const IMAGES = {
       es: 'Dos mujeres operando los paneles de control del ENIAC en una sala ocupada por sus armarios',
     },
     {
-      author: 'U.S. Army',
+      author: { en: 'U.S. Army', es: 'Ejército de EE. UU.' },
       license: 'Public domain',
       url: 'https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif',
     },
@@ -137,7 +137,7 @@ export const IMAGES = {
       es: 'Fotografía rotulada del Mark I Perceptron en su manual de operación: cámara, monitor de la unidad sensorial, unidades de asociación y panel de respuesta',
     },
     {
-      author: 'J. C. Hay, A. E. Murray (operator’s manual)',
+      author: { en: 'J. C. Hay, A. E. Murray', es: 'J. C. Hay, A. E. Murray' },
       license: 'Public domain',
       url: 'https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png',
     },

@@ -17,7 +17,7 @@ const IntroSequence = lazy(() => import('../features/intro/IntroSequence').then(
 
 /** Main editorial experience: hero, six chapters and closing. */
 export function Experience() {
-  const { t, locale } = useLocale()
+  const { t, locale, pick } = useLocale()
   const mainRef = useRef<HTMLElement>(null)
   const activeId = useActiveChapter(mainRef)
   const activeChapter = CHAPTERS.find((c) => c.id === activeId)
@@ -65,7 +65,7 @@ export function Experience() {
         <div className="film-grain" />
       </div>
       <p aria-live="polite" className="sr-only">
-        {activeChapter ? t.announceChapter(activeChapter.title) : ''}
+        {activeChapter ? t.announceChapter(pick(activeChapter.title)) : ''}
       </p>
       </div>
     </>
