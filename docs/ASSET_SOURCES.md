@@ -23,7 +23,7 @@
 
 | Recurso | Origen | Autor | Licencia | Ruta prevista | Estado |
 |---|---|---|---|---|---|
-| Timelapse de la evolución tecnológica (16:9) | Generado por el propietario del proyecto con IA a partir de [INTRO_STORYBOARD.md](INTRO_STORYBOARD.md) | Propietario del proyecto | Según términos de la herramienta usada (registrar herramienta, plan y fecha al generarlo) | `public/media/intro/timelapse-1080p.webm` · `.mp4` | 🧩 Placeholder hasta su entrega |
+| Timelapse de la evolución tecnológica (16:9) | Generado por el propietario del proyecto con IA a partir de [INTRO_STORYBOARD.md](INTRO_STORYBOARD.md) | Propietario del proyecto | Según términos de la herramienta de IA usada (**pendiente: registrar herramienta, plan y fecha**) | `public/media/intro/timelapse-720p.webm` (VP9, 2,5 MB) · `.mp4` (H.264, 3,5 MB); maestro: 1280×720, 24 fps, 10 s, entregado el 2026-12-17; audio eliminado | ✅ Integrado |
 | Variante vertical (9:16) | Ídem | Ídem | Ídem | `public/media/intro/timelapse-portrait.webm` · `.mp4` | Opcional |
 | Póster / último fotograma | Extraído del video final | Ídem | Ídem | `public/media/intro/timelapse-last-frame.avif` | Pendiente |
 

@@ -8,35 +8,54 @@ const WALL = {
   normal: '/textures/wall/clay_plaster_nor_gl_1k.jpg',
   rough: '/textures/wall/clay_plaster_rough_1k.jpg',
 }
-/** Final timelapse video (produced externally). Not in the repo yet. */
+/** Timelapse video (produced by the project owner; docs/ASSET_SOURCES.md §1). */
 export const TIMELAPSE_SOURCES = [
-  { src: '/media/intro/timelapse-1080p.webm', type: 'video/webm' },
-  { src: '/media/intro/timelapse-1080p.mp4', type: 'video/mp4' },
+  { src: '/media/intro/timelapse-720p.webm', type: 'video/webm' },
+  { src: '/media/intro/timelapse-720p.mp4', type: 'video/mp4' },
 ] as const
 
 export interface IntroAssets {
   tv: Group | null
   wall: { map: Texture; normal: Texture; rough: Texture } | null
-  /** URL of a playable timelapse, or null when the final video does not exist yet. */
-  video: string | null
+  /** Playable timelapse and its length in seconds, or null when the video is missing. */
+  video: { src: string; seconds: number } | null
 }
 
 /**
  * Checks whether a timelapse file exists. The dev server answers missing
  * public files with index.html, so the content type is checked, not the status.
  */
-async function probeVideo(): Promise<string | null> {
+async function probeVideo(): Promise<IntroAssets['video']> {
   const probe = document.createElement('video')
   for (const source of TIMELAPSE_SOURCES) {
     if (!probe.canPlayType(source.type)) continue
     try {
       const res = await fetch(source.src, { method: 'HEAD' })
-      if (res.ok && res.headers.get('content-type')?.startsWith('video/')) return source.src
+      if (!res.ok || !res.headers.get('content-type')?.startsWith('video/')) continue
+      const seconds = await readDuration(probe, source.src)
+      if (seconds) return { src: source.src, seconds }
     } catch {
       // Network error: try the next source.
     }
   }
   return null
+}
+
+/** Loads only the video's metadata to learn its length (the intro timeline depends on it). */
+function readDuration(video: HTMLVideoElement, src: string): Promise<number | null> {
+  return new Promise((resolve) => {
+    const done = (value: number | null) => {
+      video.onloadedmetadata = video.onerror = null
+      window.clearTimeout(timer)
+      resolve(value)
+    }
+    const timer = window.setTimeout(() => done(null), 5000)
+    video.preload = 'metadata'
+    video.muted = true
+    video.onloadedmetadata = () => done(Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null)
+    video.onerror = () => done(null)
+    video.src = src
+  })
 }
 
 /**

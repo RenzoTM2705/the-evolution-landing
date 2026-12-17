@@ -49,7 +49,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative grid min-h-[100svh] place-items-center overflow-hidden px-gutter outline-none"
     >
-      {/* Horizon of light: matches the planned last frame of the timelapse. */}
+      {/* Horizon of light: where the intro's last frame settles (IntroSequence). */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[78%] h-px bg-ink/70 shadow-[0_0_60px_12px] shadow-ink/15"

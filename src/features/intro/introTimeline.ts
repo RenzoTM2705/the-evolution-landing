@@ -8,11 +8,15 @@ export interface IntroLayers {
   flash: HTMLElement
   timelapse: HTMLElement
   video: HTMLVideoElement | null
+  /** Length of the video in seconds (read while preloading). */
+  videoSeconds: number | null
   ending: HTMLElement
+  /** Horizon line of the last frame, moved from the video's height to the hero's. */
+  horizon: HTMLElement
 }
 
-/** Duration of the timelapse segment (docs/INTRO_STORYBOARD.md §4). */
-const TIMELAPSE_SECONDS = 6
+/** Length of the timelapse when the video's metadata is not known (or there is no video). */
+const FALLBACK_TIMELAPSE_SECONDS = 6
 
 /**
  * Master intro timeline (docs/INTRO_STORYBOARD.md §1). Built fresh for every
@@ -21,7 +25,8 @@ const TIMELAPSE_SECONDS = 6
  */
 export function buildIntroTimeline(params: IntroParams | null, layers: IntroLayers, onComplete: () => void) {
   const tl = gsap.timeline({ onComplete })
-  const { stage, flash, timelapse, video, ending } = layers
+  const { stage, flash, timelapse, video, videoSeconds, ending, horizon } = layers
+  const timelapseSeconds = video && videoSeconds ? videoSeconds : FALLBACK_TIMELAPSE_SECONDS
 
   gsap.set([flash, timelapse, ending], { autoAlpha: 0 })
   gsap.set(stage, { autoAlpha: 1 })
@@ -86,11 +91,14 @@ export function buildIntroTimeline(params: IntroParams | null, layers: IntroLaye
   )
   tl.to(flash, { autoAlpha: 0, duration: 0.45, ease: 'power2.out' }, t0 + 0.3)
 
-  // Timelapse, then the last frame: black with a horizon of light (the hero's background).
-  const t1 = t0 + 0.7 + TIMELAPSE_SECONDS
-  tl.to(ending, { autoAlpha: 1, duration: 0.8, ease: 'power1.inOut' }, t1)
+  // The video ends on a horizon of light at mid-height. The last frame dissolves into the
+  // same line drawn in HTML, which then settles at the hero's horizon (top 78%).
+  const t1 = t0 + 0.25 + timelapseSeconds - 0.35
+  gsap.set(horizon, { top: '50%' })
+  tl.to(ending, { autoAlpha: 1, duration: 0.35, ease: 'power1.in' }, t1)
   tl.call(() => AudioController.silenceLayers(1.2), [], t1)
-  tl.to({}, { duration: 0.4 }, t1 + 0.8)
+  tl.to(horizon, { top: '78%', duration: 1.4, ease: 'expo.inOut' }, t1 + 0.45)
+  tl.to({}, { duration: 0.2 }, t1 + 1.85)
 
   return tl
 }

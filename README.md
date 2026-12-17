@@ -5,7 +5,7 @@
 
 Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (habitación oscura, TV analógica, timelapse) da paso a una landing editorial de seis capítulos, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.
 
-> **Estado:** Phase 6 — QA final completada; pendiente de autorización para publicar en GitHub y desplegar en Vercel. El video del timelapse sigue pendiente (la intro muestra un marcador identificado).
+> **Estado:** Phase 6 — QA final completada; pendiente de autorización para publicar en GitHub y desplegar en Vercel. Timelapse integrado.
 
 ## Documentación
 
@@ -59,7 +59,7 @@ La CI de GitHub (`.github/workflows/ci.yml`) ejecuta lint, typecheck y build en 
 |---|---|
 | `SITE_URL` (opcional) | URL pública sin barra final, p. ej. `https://example.com`. Genera canonical, `og:url`, `og:image` absoluta, `sitemap.xml` y la línea `Sitemap:` de `robots.txt`. Sin ella se usa el dominio de producción de Vercel (`VERCEL_PROJECT_PRODUCTION_URL`). |
 
-Para añadir el video del timelapse: colocar `public/media/intro/timelapse-1080p.webm` y `.mp4` (especificaciones en [docs/INTRO_STORYBOARD.md](docs/INTRO_STORYBOARD.md)); la intro lo detecta sin cambiar código.
+El timelapse está en `public/media/intro/timelapse-720p.webm` y `.mp4`. Para sustituirlo, reemplaza ambos archivos (sin audio; especificaciones en [docs/INTRO_STORYBOARD.md](docs/INTRO_STORYBOARD.md)): la intro detecta el video y su duración sin cambiar código.
 
 ## Estructura
 

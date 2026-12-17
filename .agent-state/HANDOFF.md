@@ -22,7 +22,7 @@ Ver `CONTEXT.md` → «Decisiones técnicas».
 
 ## Problemas conocidos
 
-- **El video del timelapse no está**: la intro muestra el marcador «El video definitivo aún no está en el proyecto». Visible en producción si se despliega así.
+- Timelapse integrado (720p); falta registrar la herramienta de IA y sus términos en `docs/ASSET_SOURCES.md`.
 - Sin prueba con lector de pantalla real (NVDA) ni en móvil físico.
 - Picos de ~13 ms por paso de scroll en transiciones de era (variables en `:root`); revisar en dispositivo real.
 - La intro completa bloquea el WebGL por software (SwiftShader) en headless; las pruebas usan GPU.
