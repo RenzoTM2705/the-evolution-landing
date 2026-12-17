@@ -25,8 +25,9 @@ PHASE 6 — Final QA & Delivery (QA completada; publicación pendiente de autori
 - [x] Phase 5: Playwright (Chromium, Firefox, WebKit, Pixel 7, iPhone 15) con e2e, axe y movimiento reducido; LCP, CLS, JS inicial e INP medidos; correcciones de imágenes, botón de idioma, precarga de fuentes y montaje diferido de animaciones.
 - [x] Phase 5 aprobada; corrección del raíl y de las animaciones centradas.
 - [x] Phase 6: SEO (OG, robots, sitemap), 404, cabeceras de seguridad y caché, CI, enlaces, auditoría de dependencias y secretos, README.
-- [ ] Autorización: repositorio en GitHub + push.
-- [ ] Autorización: proyecto y despliegue en Vercel; verificación en producción.
+- [x] Timelapse del propietario integrado.
+- [x] Repositorio público `the-evolution-landing` y push de `main`/`develop`.
+- [x] Despliegue en Vercel verificado en producción (cabeceras, 404, OG, robots/sitemap, intro completa sin violaciones de CSP).
 - [ ] Pendiente sin cubrir: lector de pantalla real (NVDA), dispositivo móvil físico, compresión del video (falta el archivo).
 - [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
 

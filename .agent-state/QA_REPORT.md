@@ -62,3 +62,7 @@ APROBADO CON OBSERVACIONES (NVDA y móvil físico pendientes).
 | Contenido de prueba visible | **Marcador del timelapse en la intro** (pendiente del video del propietario) |
 
 Estado: APROBADO CON OBSERVACIONES (video pendiente; NVDA y móvil físico sin probar).
+
+### Producción (2026-12-17) — https://the-evolution-landing.vercel.app
+
+CSP, HSTS, nosniff, Referrer-Policy y Permissions-Policy presentes; `/no-existe` → 404 propia; robots.txt, sitemap.xml, canonical y `og:*` con el dominio de producción; caché inmutable en `/assets/*` y de 7 días en `/media/*`; intro completa con el timelapse (WebM) sin violaciones de CSP ni recursos con error.
