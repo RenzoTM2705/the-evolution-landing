@@ -19,6 +19,8 @@
 - Gestor de paquetes: pnpm.
 
 ## Errores resueltos relevantes
+- Imágenes con `w-auto` + `width/height`: alto 0 hasta cargar. Usar `aspect-ratio` explícito.
+- Un `vite preview` que quede abierto en el puerto 4183 hace que Playwright pruebe una build antigua: `reuseExistingServer: false`.
 - Britannica devuelve 403 a peticiones automáticas: usar CHM, MacTutor, Nobel, arXiv o comunicados oficiales como fuente verificable.
 - El servidor de desarrollo de Vite responde con index.html (200) a archivos públicos inexistentes: para detectar si existe el video se comprueba el content-type `video/*`.
 - Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
@@ -31,12 +33,13 @@
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 4 completada, pendiente de aprobación (Phases 0–3 aprobadas).
+- Fase: Phase 5 completada, pendiente de aprobación (Phases 0–4 aprobadas).
 - Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
 - Hecho en Phase 2: intro cinematográfica (preloader, habitación Three.js con TV CC0, estática por shader, cámara, marcador del timelapse, empalme con el hero), audio sintetizado, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog.
 - Hecho en Phase 3: 68 hitos EN/ES verificados, 14 piezas destacadas, 6 imágenes PD/CC0 (AVIF/WebP), créditos en el cierre.
 - Hecho en Phase 4: un momento orquestado por capítulo (cronología horizontal, ensamblaje de componentes, monitor CRT, red conectada, NeuralField WebGL, cierre con Replay), ejes tipográficos con scroll, revelado de imágenes y salida del hero. 44 ScrollTriggers en escritorio, estables tras Replay y cambio de idioma.
-- Próximo: Phase 5 — Performance & Accessibility (tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
+- Hecho en Phase 5: suite Playwright en 5 perfiles (`pnpm run test:e2e`), axe sin violaciones WCAG A/AA, LCP 1,6–1,7 s (CPU 4× + 4G), CLS 0, JS inicial 145 kB gzip, cambio de idioma 16 ms.
+- Próximo: Phase 6 — Final QA & Delivery (tras aprobación; deploy y push solo con autorización explícita). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento

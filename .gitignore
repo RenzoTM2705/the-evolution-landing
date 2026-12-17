@@ -24,3 +24,7 @@ Thumbs.db
 # Test artifacts
 test-results/
 playwright-report/
+
+# Playwright
+test-results/
+playwright-report/

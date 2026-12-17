@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../../a11y/useReducedMotion'
-import { gsap, useGSAP } from '../../../animation/gsap'
+import { gsap, useScrollMotion } from '../../../animation/gsap'
 import { ERAS } from '../../../data/eras'
 import { useLocale } from '../../../i18n/useLocale'
 import { detectQuality } from '../../../three/utils/capabilities'
@@ -88,7 +88,7 @@ function LiveNetwork() {
     }
   }, [])
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(PIN_QUERY, () => {

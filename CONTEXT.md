@@ -67,6 +67,9 @@ Ninguna. Sitio estático sin secretos.
 | Un solo idioma por vista: marca, capítulos, cierre, fuentes y créditos traducidos | Petición del propietario: no mezclar inglés y español | 2026-12-17, antes de Phase 4 |
 | Pins solo en tablet/escritorio con movimiento; en móvil y movimiento reducido todo es lista o figura estática | Las mismas consultas en `gsap.matchMedia` y en CSS evitan estados intermedios | 2026-12-17, Phase 4 |
 | NeuralField con un único uniform de progreso; Three.js en chunk diferido, lienzo creado a 1,5 viewports y liberado al alejarse | El scrub no cuesta CPU; el bundle principal no incluye Three.js | 2026-12-17, Phase 4 |
+| Coreografía de scroll montada tras el primer fotograma (`MotionReadyContext`, `useScrollMotion`) | Crear ~45 ScrollTriggers fuerza layout de toda la página; fuera de la ruta crítica el LCP baja de 2,0 a 1,3 s (CPU 4×) | 2026-12-17, Phase 5 |
+| Imágenes de archivo con `aspect-ratio` explícito | Sin él medían 0 px hasta cargar: CLS y posiciones de pins/saltos erróneas | 2026-12-17, Phase 5 |
+| Playwright como suite e2e; el proyecto `solo` (métricas e intro completa) corre al final y con GPU | La contención de CPU distorsiona las métricas; SwiftShader se bloquea con la intro completa | 2026-12-17, Phase 5 |
 | Hitos destacados (`featured`) como piezas grandes; el resto agrupado en cronologías `<ol>` | Ritmo editorial sin tarjetas; la cronología es una secuencia real | 2026-12-17, Phase 3 |
 
 ## Requisitos no funcionales

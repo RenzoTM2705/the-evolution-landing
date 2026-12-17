@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 4 — Advanced Motion Design (completada, pendiente de aprobación). Phases 0–3 aprobadas.
+PHASE 5 — Optimization & Responsiveness (completada, pendiente de aprobación). Phases 0–4 aprobadas.
 
 ## Estado
 
@@ -21,10 +21,17 @@ PHASE 4 — Advanced Motion Design (completada, pendiente de aprobación). Phase
 - [x] Phase 3: 68 hitos EN/ES verificados, piezas destacadas, cronologías, 6 imágenes PD/CC0, créditos.
 - [x] Phase 3 aprobada; corrección de idioma único (`fix/idioma-unico`).
 - [x] Phase 4: momentos orquestados por capítulo, ejes tipográficos con scroll, revelado de imágenes, salida del hero, NeuralField WebGL, cierre con Replay.
-- [ ] Aprobación de Phase 4.
-- [ ] Phase 5 — Performance & Accessibility.
-- [ ] Probar movimiento reducido real (no se puede emular en el panel) y fps en dispositivo físico.
+- [x] Phase 4 aprobada; corrección del fundido de la cronología horizontal.
+- [x] Phase 5: Playwright (Chromium, Firefox, WebKit, Pixel 7, iPhone 15) con e2e, axe y movimiento reducido; LCP, CLS, JS inicial e INP medidos; correcciones de imágenes, botón de idioma, precarga de fuentes y montaje diferido de animaciones.
+- [ ] Aprobación de Phase 5.
+- [ ] Phase 6 — Final QA & Delivery (Vercel, con autorización).
+- [ ] Pendiente sin cubrir: lector de pantalla real (NVDA), dispositivo móvil físico, compresión del video (falta el archivo).
 - [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
+
+## Archivos afectados (Phase 5)
+
+- `playwright.config.ts`, `e2e/` (helpers, intro, navigation, a11y, vitals.solo), `package.json` (`test:e2e`, @playwright/test, @axe-core/playwright), `tsconfig.node.json`, `.gitignore`.
+- `vite.config.ts` (precarga de fuentes), `src/animation/motionReady.ts`, `src/animation/gsap.ts` (`useScrollMotion`), `src/app/Experience.tsx`, `src/components/ArchivePicture.tsx` (aspect-ratio), `src/features/navigation/NavBar.tsx` (nombre accesible), `src/i18n/LocaleProvider.tsx` (startTransition).
 
 ## Archivos afectados (Phase 4)
 

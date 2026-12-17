@@ -16,8 +16,9 @@ export function ArchivePicture({ image, sizes }: { image: ArchiveImage; sizes: s
           alt={pick(image.alt)}
           loading="lazy"
           decoding="async"
-          style={{ maxWidth: `min(100%, ${image.width}px)` }}
-          className="block h-auto max-h-[78svh] w-auto max-w-full object-contain"
+          // Reserve the box before the lazy image loads (no layout shift, stable scroll positions).
+          style={{ maxWidth: `min(100%, ${image.width}px)`, aspectRatio: `${image.width} / ${image.height}` }}
+          className="block h-auto max-h-[78svh] w-full object-contain"
         />
       </picture>
       <figcaption className="text-step--1 text-muted">

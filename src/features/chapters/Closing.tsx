@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, MOTION_QUERIES, useGSAP } from '../../animation/gsap'
+import { gsap, MOTION_QUERIES, useScrollMotion } from '../../animation/gsap'
 import { useIntro } from '../../app/providers/introContext'
 import { ERAS } from '../../data/eras'
 import { IMAGES } from '../../data/images'
@@ -20,7 +20,7 @@ export function Closing() {
   const intro = useIntro()
   const root = useRef<HTMLElement>(null)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_QUERIES.motionOk, () => {

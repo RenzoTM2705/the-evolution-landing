@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, useGSAP } from '../../animation/gsap'
+import { gsap, useScrollMotion } from '../../animation/gsap'
 import { useScroll } from '../../app/providers/scrollContext'
 import { CHAPTERS } from '../../data/chapters'
 import { useLocale } from '../../i18n/useLocale'
@@ -13,7 +13,7 @@ export function TimelineRail({ activeId }: { activeId: string | null }) {
   const { scrollToId } = useScroll()
   const fill = useRef<HTMLSpanElement>(null)
 
-  useGSAP(() => {
+  useScrollMotion(() => {
     gsap.fromTo(
       fill.current,
       { scaleY: 0 },

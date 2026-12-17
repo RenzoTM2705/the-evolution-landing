@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, MOTION_QUERIES, useGSAP } from '../../animation/gsap'
+import { gsap, MOTION_QUERIES, useScrollMotion } from '../../animation/gsap'
 import type { Milestone } from '../../data/milestones'
 import { useLocale } from '../../i18n/useLocale'
 import { Chronology } from './Chronology'
@@ -16,7 +16,7 @@ export function HorizontalChronology({ milestones, label }: { milestones: Milest
   const { locale } = useLocale()
   const root = useRef<HTMLDivElement>(null)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_QUERIES.desktop, () => {

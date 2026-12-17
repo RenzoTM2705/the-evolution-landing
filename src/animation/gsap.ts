@@ -1,4 +1,6 @@
 import { useGSAP } from '@gsap/react'
+import type { RefObject } from 'react'
+import { useMotionReady } from './motionReady'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -16,6 +18,22 @@ export const MOTION_QUERIES = {
 } as const
 
 export { gsap, ScrollTrigger, useGSAP }
+
+/**
+ * useGSAP for scroll-driven animation: waits until the first paint is done
+ * (MotionReadyContext) and always reverts before rebuilding.
+ */
+export function useScrollMotion(
+  setup: () => void | (() => void),
+  config: { scope?: RefObject<Element | null>; dependencies?: unknown[]; revertOnUpdate?: boolean } = {},
+) {
+  const ready = useMotionReady()
+  return useGSAP(() => (ready ? setup() : undefined), {
+    scope: config.scope,
+    dependencies: [...(config.dependencies ?? []), ready],
+    revertOnUpdate: true,
+  })
+}
 
 // Dev-only handle for the test matrix (ScrollTrigger count after Replay / language change).
 if (import.meta.env.DEV) (window as Window & { __scrollTrigger?: typeof ScrollTrigger }).__scrollTrigger = ScrollTrigger

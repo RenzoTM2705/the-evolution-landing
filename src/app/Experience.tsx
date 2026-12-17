@@ -1,7 +1,9 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { setupChapterMotion } from '../animation/chapterMotion'
 import { setupEraTransitions } from '../animation/eraTransitions'
-import { useGSAP } from '../animation/gsap'
+import { gsap, useScrollMotion } from '../animation/gsap'
+import { MotionReadyContext } from '../animation/motionReady'
+import { ERAS, eraVars } from '../data/eras'
 import { CHAPTERS } from '../data/chapters'
 import { ChapterSection } from '../features/chapters/ChapterSection'
 import { Closing } from '../features/chapters/Closing'
@@ -25,7 +27,25 @@ export function Experience() {
   const intro = useIntro()
   const introActive = isIntroActive(intro.state)
 
-  useGSAP(
+  // The hero's monochrome palette must be there for the first paint (it is cheap).
+  useLayoutEffect(() => {
+    gsap.set(document.documentElement, eraVars(ERAS.next))
+  }, [])
+
+  // Scroll choreography is built right after the first frame is painted.
+  const [motionReady, setMotionReady] = useState(false)
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        setMotionReady(true)
+        // Marker for end-to-end tests: scroll choreography is built.
+        document.documentElement.dataset.motionReady = ''
+      })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  useScrollMotion(
     () => {
       const sections = CHAPTERS.map((c) => ({ el: document.getElementById(c.id)!, era: c.id }))
       // The hero is monochrome (the intro ends on a white horizon), then history begins in sepia.
@@ -37,7 +57,7 @@ export function Experience() {
   )
 
   return (
-    <>
+    <MotionReadyContext value={motionReady}>
       {introActive && (
         <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-[80] bg-black" />}>
           <IntroSequence key={intro.run} />
@@ -71,6 +91,6 @@ export function Experience() {
         {activeChapter ? t.announceChapter(pick(activeChapter.title)) : ''}
       </p>
       </div>
-    </>
+    </MotionReadyContext>
   )
 }
