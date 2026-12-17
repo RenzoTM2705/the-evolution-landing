@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '../../../animation/gsap'
+import { gsap, ScrollTrigger, useScrollMotion } from '../../../animation/gsap'
 import { useScroll } from '../../../app/providers/scrollContext'
 import { MILESTONES } from '../../../data/milestones'
 import { useLocale } from '../../../i18n/useLocale'
@@ -26,7 +26,7 @@ export function CrtSequence() {
   const trigger = useRef<ScrollTrigger | null>(null)
   const [current, setCurrent] = useState(0)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(PIN_QUERY, () => {

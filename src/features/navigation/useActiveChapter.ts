@@ -1,5 +1,5 @@
 import { useRef, useState, type RefObject } from 'react'
-import { ScrollTrigger, useGSAP } from '../../animation/gsap'
+import { ScrollTrigger, useScrollMotion } from '../../animation/gsap'
 
 /**
  * Tracks which chapter crosses the middle of the viewport.
@@ -13,7 +13,7 @@ export function useActiveChapter(scope: RefObject<HTMLElement | null>, selector 
   const [active, setActive] = useState<string | null>(null)
   const current = useRef<string | null>(null)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const sections = Array.from(scope.current?.querySelectorAll<HTMLElement>(selector) ?? [])
       if (sections.length === 0) return

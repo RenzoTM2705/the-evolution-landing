@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, MOTION_QUERIES, useGSAP } from '../../../animation/gsap'
+import { gsap, MOTION_QUERIES, useScrollMotion } from '../../../animation/gsap'
 import { milestonesFor } from '../../../data/milestones'
 import { useLocale } from '../../../i18n/useLocale'
 
@@ -36,7 +36,7 @@ export function ConnectedNetwork() {
   const { pick, locale } = useLocale()
   const root = useRef<HTMLElement>(null)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_QUERIES.motionOk, () => {

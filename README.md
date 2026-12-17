@@ -36,6 +36,8 @@ pnpm typecheck    # TypeScript
 pnpm lint         # oxlint
 pnpm build        # build de producción en dist/
 pnpm preview      # sirve dist/
+pnpm test:e2e     # Playwright: e2e, axe, movimiento reducido y métricas (compila antes)
+                 # primera vez: pnpm exec playwright install chromium firefox webkit
 ```
 
 ## Estructura

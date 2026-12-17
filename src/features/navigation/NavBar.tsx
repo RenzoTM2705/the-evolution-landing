@@ -66,10 +66,10 @@ export function NavBar({ activeId }: Props) {
         <button
           type="button"
           className="nav-control"
-          lang={locale === 'en' ? 'es' : 'en'}
-          aria-label={t.nav.switchTo}
           onClick={() => setLocale(locale === 'en' ? 'es' : 'en')}
         >
+          {/* The accessible name contains the visible code (WCAG 2.5.3): "Ver en inglés, EN". */}
+          <span className="sr-only">{t.nav.switchTo}, </span>
           {locale === 'en' ? 'ES' : 'EN'}
         </button>
       </li>

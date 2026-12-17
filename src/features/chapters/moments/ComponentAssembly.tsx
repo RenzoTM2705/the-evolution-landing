@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, useGSAP } from '../../../animation/gsap'
+import { gsap, useScrollMotion } from '../../../animation/gsap'
 import type { Localized } from '../../../i18n/types'
 import { useLocale } from '../../../i18n/useLocale'
 
@@ -77,7 +77,7 @@ export function ComponentAssembly() {
   const { pick, locale } = useLocale()
   const root = useRef<HTMLDivElement>(null)
 
-  useGSAP(
+  useScrollMotion(
     () => {
       const mm = gsap.matchMedia()
       mm.add(PIN_QUERY, () => {

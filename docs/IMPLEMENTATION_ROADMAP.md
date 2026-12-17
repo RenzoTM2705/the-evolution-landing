@@ -39,7 +39,7 @@ Rama: `feat/fase-4-animacion`
 - Momentos orquestados de cada capítulo (ver [ANIMATION_PLAN.md](ANIMATION_PLAN.md)), NeuralField, ejes tipográficos por scroll y variantes `matchMedia`.
 - **Aceptación**: matriz de pruebas de ANIMATION_PLAN §6; número de ScrollTriggers estable tras Replay y cambio de idioma; 60 fps en escritorio de referencia (perfil de Chrome DevTools).
 
-## PHASE 5 — Optimization & Responsiveness
+## PHASE 5 — Optimization & Responsiveness ✅ (ver `.agent-state/QA_REPORT.md`)
 Rama: `feat/fase-5-optimizacion`
 - Compresión final del video (ffmpeg AV1/VP9/H.264), imágenes y audio.
 - Code splitting por capítulo; Lighthouse; auditoría de memoria WebGL.

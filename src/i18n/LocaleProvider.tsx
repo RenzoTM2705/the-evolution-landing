@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { DICTIONARIES } from './dictionaries'
 import { LocaleContext, type LocaleContextValue } from './localeContext'
 import type { Locale } from './types'
@@ -25,7 +25,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale])
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next)
+    // The whole page re-renders in the new language: keep the click responsive (INP).
+    startTransition(() => setLocaleState(next))
     try {
       sessionStorage.setItem(STORAGE_KEY, next)
     } catch {
