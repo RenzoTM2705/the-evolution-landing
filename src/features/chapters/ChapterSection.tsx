@@ -1,16 +1,32 @@
-import { ArchiveFigure } from '../../components/ArchiveFigure'
 import { ChapterHeading } from '../../components/ChapterHeading'
 import type { Chapter } from '../../data/chapters'
 import { ERAS } from '../../data/eras'
-import { milestonesFor } from '../../data/milestones'
+import { milestonesFor, type Milestone } from '../../data/milestones'
 import { useLocale } from '../../i18n/useLocale'
+import { Chronology } from './Chronology'
+import { Exhibit } from './Exhibit'
+
+type Segment = { kind: 'exhibit'; milestone: Milestone; flip: boolean } | { kind: 'chronology'; milestones: Milestone[] }
+
+/** Featured milestones become exhibits; the ones between them are grouped into timelines. */
+function segment(milestones: Milestone[]): Segment[] {
+  const out: Segment[] = []
+  let exhibits = 0
+  for (const m of milestones) {
+    const last = out.at(-1)
+    if (m.featured) out.push({ kind: 'exhibit', milestone: m, flip: exhibits++ % 2 === 1 })
+    else if (last?.kind === 'chronology') last.milestones.push(m)
+    else out.push({ kind: 'chronology', milestones: [m] })
+  }
+  return out
+}
 
 /**
- * Common chapter template (Phase 1 skeleton). Chapter-specific compositions and
- * orchestrated moments are added in Phases 3–4 (docs/ANIMATION_PLAN.md §4).
+ * Chapter: title, introduction and its chronology, in order. Orchestrated
+ * moments per chapter arrive in Phase 4 (docs/ANIMATION_PLAN.md §4).
  */
 export function ChapterSection({ chapter }: { chapter: Chapter }) {
-  const { pick } = useLocale()
+  const { t, pick } = useLocale()
   const era = ERAS[chapter.id]
   const headingId = `${chapter.id}-title`
 
@@ -33,10 +49,14 @@ export function ChapterSection({ chapter }: { chapter: Chapter }) {
 
       <p className="measure text-step-1 leading-relaxed text-ink md:ml-[25%]">{pick(chapter.intro)}</p>
 
-      <div className="grid gap-20">
-        {milestonesFor(chapter.id).map((m) => (
-          <ArchiveFigure key={m.id} milestone={m} />
-        ))}
+      <div className="grid gap-24 md:gap-32">
+        {segment(milestonesFor(chapter.id)).map((seg) =>
+          seg.kind === 'exhibit' ? (
+            <Exhibit key={seg.milestone.id} milestone={seg.milestone} flip={seg.flip} />
+          ) : (
+            <Chronology key={seg.milestones[0]!.id} milestones={seg.milestones} label={t.chronology(chapter.title)} />
+          ),
+        )}
       </div>
     </section>
   )

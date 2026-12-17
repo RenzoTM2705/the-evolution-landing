@@ -24,15 +24,17 @@
 - Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
 
 ## Preferencias de colaboración
+- Imágenes: solo dominio público o CC0 (decisión del propietario, Phase 3).
 - Respuestas en español. Desde Phase 1, ramas y commits en español (con prefijos convencionales).
 - Preferir cambios pequeños y explicaciones claras.
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 2 completada, pendiente de aprobación (Phase 1 aprobada).
+- Fase: Phase 3 completada, pendiente de aprobación (Phases 0–2 aprobadas).
 - Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
 - Hecho en Phase 2: intro cinematográfica (preloader, habitación Three.js con TV CC0, estática por shader, cámara, marcador del timelapse, empalme con el hero), audio sintetizado, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog.
-- Próximo: Phase 3 — capítulos editoriales (tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
+- Hecho en Phase 3: 68 hitos EN/ES verificados, 14 piezas destacadas, 6 imágenes PD/CC0 (AVIF/WebP), créditos en el cierre.
+- Próximo: Phase 4 — Advanced Motion Design (rama `feat/fase-4-animacion`, tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento

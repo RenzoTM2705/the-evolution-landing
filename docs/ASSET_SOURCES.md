@@ -48,36 +48,40 @@ Todos los sonidos de la intro (tono de habitación, zumbido y pitido del CRT, es
 
 ## 3. Imágenes históricas (Wikimedia Commons)
 
-Licencias leídas vía API de Commons (`extmetadata`) el 2026-12-16. Antes de descargar, se vuelve a comprobar la página del archivo.
+Licencias leídas vía API de Commons (`extmetadata`) el 2026-12-16 y de nuevo el 2026-12-17 antes de descargar.
+
+**Decisión del propietario (Phase 3): solo se integran imágenes de dominio público o CC0** (sin obligaciones de atribución ni «compartir igual»). Las CC BY / CC BY-SA quedan como 🔎 candidatas no integradas. Se excluye además la foto de Steve Jobs (derechos de imagen de una persona real).
+
+Formato integrado: AVIF (calidad 45) + WebP (70) en 640 px y 1280 px o el ancho nativo si es menor, en `src/assets/chapters/<era>/<nombre>-<ancho>.<ext>`; metadatos y créditos en `src/data/images.ts`. Peso total: 1,6 MB (AVIF + WebP).
 
 | Capítulo | Recurso | Autor | Licencia | Ruta prevista | Estado |
 |---|---|---|---|---|---|
-| 01 | [Tablilla YBC 7289](https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg) | A. Urcia, Yale Peabody Museum | CC0 | `src/assets/chapters/origin/ybc7289.avif` | 🔎 |
+| 01 | [Tablilla YBC 7289](https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg) | A. Urcia, Yale Peabody Museum | CC0 | `src/assets/chapters/origin/ybc7289-*.avif` (recortada: solo el anverso) | ✅ Integrado (Phase 3) |
 | 01 | [Suanpan (ilustración)](https://commons.wikimedia.org/wiki/File:Suanpan-T.png) | Jccsvq | CC BY-SA 4.0 | `…/origin/suanpan.avif` | 🔎 (baja resolución: 50×222; buscar foto mejor) |
 | 01 | [Mecanismo de Anticitera, fragmento 20](https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_20_(Front).webp) | Logg Tandy | CC BY 4.0 | `…/origin/antikythera.avif` | 🔎 |
 | 01 | [Huesos de Napier, c. 1700 (CHM)](https://commons.wikimedia.org/wiki/File:Napier%27s_Bones_circa_1700,_Computer_History_Museum.jpg) | The wub | CC BY-SA 4.0 | `…/origin/napier.avif` | 🔎 |
 | 01 | [Pascalina, Arts et Métiers](https://commons.wikimedia.org/wiki/File:Arts_et_Metiers_Pascaline_dsc03869.jpg) | David Monniaux | CC BY-SA 3.0 | `…/origin/pascaline.avif` | 🔎 |
-| 01 | [Stepped Reckoner (grabado)](https://commons.wikimedia.org/wiki/File:Leibniz_Stepped_Reckoner_drawing.png) | Hermann Julius Meyer | Dominio público | `…/origin/leibniz.avif` | 🔎 |
+| 01 | [Stepped Reckoner (grabado)](https://commons.wikimedia.org/wiki/File:Leibniz_Stepped_Reckoner_drawing.png) | Hermann Julius Meyer | Dominio público | `…/origin/leibniz.avif` | ✅ Integrado (Phase 3) |
 | 01 | [Telar de Jacquard con tarjetas](https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg) | Stephencdickson | CC BY-SA 4.0 | `…/origin/jacquard.avif` | 🔎 |
 | 01 | [Difference Engine No. 1](https://commons.wikimedia.org/wiki/File:Charles_Babbage_Difference_Engine_No1.jpg) | Marcin Wichary | CC BY 2.0 | `…/origin/difference-engine.avif` | 🔎 |
-| 01 | [Analytical Engine, modelo de prueba](https://commons.wikimedia.org/wiki/File:Analytical_engine_trial_model,_Charles_Babbage,_1834-1871_-_Science_Museum,_London_-_DSC05565.jpg) | Daderot | CC0 | `…/origin/analytical-engine.avif` | 🔎 |
-| 01 | [Retrato de Ada Lovelace](https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg) | Alfred Edward Chalon | Dominio público | `…/origin/lovelace.avif` | 🔎 |
+| 01 | [Analytical Engine, modelo de prueba](https://commons.wikimedia.org/wiki/File:Analytical_engine_trial_model,_Charles_Babbage,_1834-1871_-_Science_Museum,_London_-_DSC05565.jpg) | Daderot | CC0 | `…/origin/analytical-engine.avif` | ✅ Integrado (Phase 3) |
+| 01 | [Retrato de Ada Lovelace](https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg) | Alfred Edward Chalon | Dominio público | `…/origin/lovelace.avif` | ✅ Integrado (Phase 3) |
 | 02 | [Zuse Z3 (réplica)](https://commons.wikimedia.org/wiki/File:Z3_Deutsches_Museum.JPG) | Venusianer (de.wikipedia) | CC BY-SA 3.0 | `…/machines/z3.avif` | 🔎 |
 | 02 | [Colossus, Bletchley Park](https://commons.wikimedia.org/wiki/File:Colossus_Computer,_Bletchley_Park_-_geograph.org.uk_-_1590865.jpg) | Ian Petticrew | CC BY-SA 2.0 | `…/machines/colossus.avif` | 🔎 (480×640) |
 | 02 | [Harvard Mark I](https://commons.wikimedia.org/wiki/File:Aiken-IBM_Automatic_Sequence_Controlled_Calculator.jpg) | Capvideo | CC BY 4.0 | `…/machines/harvard-mark1.avif` | 🔎 |
-| 02 | [ENIAC con dos programadoras](https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif) | U.S. Army | Dominio público | `…/machines/eniac.avif` | 🔎 (640×422; buscar versión de mayor resolución) |
+| 02 | [ENIAC con dos programadoras](https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif) | U.S. Army | Dominio público | `…/machines/eniac.avif` | ✅ Integrado (Phase 3) |
 | 02 | [Consola UNIVAC I (CHM)](https://commons.wikimedia.org/wiki/File:UNIVAC_I_console,_1951,_Computer_History_Museum.jpg) | The wub | CC BY-SA 4.0 | `…/machines/univac.avif` | 🔎 |
 | 02 | [Réplica de circuito integrado](https://commons.wikimedia.org/wiki/File:Replica_IC.png) | Florian Schäffer | CC BY-SA 4.0 | `…/machines/ic.avif` | 🔎 |
 | 02 | [Intel 4004 (Science Museum)](https://commons.wikimedia.org/wiki/File:Intel_4004_open.jpg) | Science Museum | CC BY 4.0 | `…/machines/intel-4004.avif` | 🔎 |
 | 03 | [Primer ratón, 1964](https://commons.wikimedia.org/wiki/File:The_First_Mouse,_1964_-_prototype,_invented_by_Douglas_Engelbart_and_built_by_Bill_English_at_the_Stanford_Research_Institute_(SRI)_-_National_Museum_of_American_History_(2015-10-13_by_Kazuhisa_OTSUBO).jpg) | Kazuhisa Otsubo | CC BY 2.0 | `…/digital/first-mouse.avif` | 🔎 |
 | 03 | [Altair 8800 y teletipo](https://commons.wikimedia.org/wiki/File:Altair_8800_and_Model_33_ASR_Teletype.jpg) | Tim Colegrove | CC BY-SA 4.0 | `…/digital/altair.avif` | 🔎 |
 | 03 | [Apple II, Musée Bolo](https://commons.wikimedia.org/wiki/File:Apple_II_at_Mus%C3%A9e_Bolo.jpg) | Rama & Musée Bolo | CC BY-SA 2.0 fr | `…/digital/apple-ii.avif` | 🔎 |
-| 03 | [Steve Jobs y el Macintosh, 1984](https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,_January_1984,_by_Bernard_Gotfryd_-_edited.jpg) | Bernard Gotfryd | Dominio público | `…/digital/macintosh-1984.avif` | 🔎 (persona real: usar solo con contexto histórico) |
+| 03 | [Steve Jobs y el Macintosh, 1984](https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,_January_1984,_by_Bernard_Gotfryd_-_edited.jpg) | Bernard Gotfryd | Dominio público | — | ⛔ Excluida en Phase 3 (derechos de imagen de persona real) |
 | 03 | [NeXTcube, primer servidor web](https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG) | Geni | CC BY-SA 4.0 | `…/digital/nextcube.avif` | 🔎 |
 | 04 | [Motorola DynaTAC 8000X](https://commons.wikimedia.org/wiki/File:DynaTAC8000X.jpg) | Redrum0486 | CC BY-SA 3.0 | `…/connected/dynatac.avif` | 🔎 |
 | 04 | [iPhone de primera generación](https://commons.wikimedia.org/wiki/File:IPhone_First_Generation_8GB_(3680480234).jpg) | Carl Berkeley | CC BY-SA 2.0 | `…/connected/iphone-2007.avif` | 🔎 |
 | 04 | [Servidores de la Wikimedia Foundation](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_13.jpg) | Victorgrigas | CC BY-SA 3.0 | `…/connected/datacenter.avif` | 🔎 |
-| 05 | [Mark I Perceptron (manual)](https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png) | J. C. Hay, A. E. Murray | Dominio público | `…/intelligence/perceptron.avif` | 🔎 |
+| 05 | [Mark I Perceptron (manual)](https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png) | J. C. Hay, A. E. Murray | Dominio público | `…/intelligence/perceptron.avif` | ✅ Integrado (Phase 3) |
 | 05 | [Deep Blue en museo](https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg) | Erik Pitti | CC BY 2.0 | `…/intelligence/deep-blue.avif` | 🔎 |
 | 02 | [«Jack Kilby First Integrated Circuit 1958.jpg»](https://commons.wikimedia.org/wiki/File:Jack_Kilby_First_Integrated_Circuit_1958.jpg) | Metadatos: «OpenAI ChatGPT» | — | — | ⛔ Generada por IA: no es fotografía histórica |
 

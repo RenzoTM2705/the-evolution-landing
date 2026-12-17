@@ -2,7 +2,7 @@
 
 ## Objetivo actual
 
-PHASE 2 — Cinematic Intro (completada, pendiente de aprobación). Phase 0 y Phase 1 aprobadas.
+PHASE 3 — Editorial Experience (completada, pendiente de aprobación). Phases 0–2 aprobadas.
 
 ## Estado
 
@@ -18,9 +18,20 @@ PHASE 2 — Cinematic Intro (completada, pendiente de aprobación). Phase 0 y Ph
 
 ## Trabajo pendiente
 
-- [ ] Aprobación de Phase 2.
-- [ ] Phase 3 — capítulos editoriales (rama `feat/fase-3-editorial`).
+- [x] Phase 3: 68 hitos EN/ES verificados, piezas destacadas, cronologías, 6 imágenes PD/CC0, créditos.
+- [ ] Aprobación de Phase 3.
+- [ ] Phase 4 — Advanced Motion Design (rama `feat/fase-4-animacion`).
 - [ ] Video del timelapse (lo entrega el propietario): `public/media/intro/timelapse-1080p.webm` y `.mp4`.
+
+## Archivos afectados (Phase 3)
+
+| Archivo | Cambio |
+|---|---|
+| `src/data/{milestones,images,chapters}.ts` | 68 hitos, registro de imágenes, periodos corregidos |
+| `src/features/chapters/{ChapterSection,Exhibit,Chronology,Closing}.tsx` | Composición editorial y créditos |
+| `src/components/{ArchivePicture,SourceLinks}.tsx` | Nuevos (ArchiveFigure eliminado) |
+| `src/assets/chapters/` | 6 imágenes AVIF/WebP |
+| `docs/HISTORY_RESEARCH.md`, `docs/ASSET_SOURCES.md` | Verificaciones y estado de recursos |
 
 ## Archivos afectados (Phase 2)
 
@@ -35,7 +46,7 @@ PHASE 2 — Cinematic Intro (completada, pendiente de aprobación). Phase 0 y Ph
 
 ## Próxima acción
 
-Tras la aprobación: crear `feat/fase-3-editorial` desde `develop`.
+Tras la aprobación: crear `feat/fase-4-animacion` desde `develop`.
 
 ## Bloqueos y decisiones pendientes
 
