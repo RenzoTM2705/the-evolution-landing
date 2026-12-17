@@ -1,40 +1,45 @@
 # CURRENT_TASK.md
 
-> Estado de la tarea activa. Actualízalo al terminar un bloque importante. No dupliques aquí decisiones permanentes (`MEMORY.md`/`CONTEXT.md`) ni el traspaso completo (`HANDOFF.md`).
-
 ## Objetivo actual
 
-`[definir en una o dos frases]`
+PHASE 0 — Discovery & Planning: planificación técnica y creativa de THE EVOLUTION, sin implementar la aplicación.
 
 ## Estado
 
-- Fase: `[idea / diseño / desarrollo / QA / bloqueado / completado]`
-- Agente actual: `[Architect / Developer / QA / Context Manager]`
-- Modelo actual: `[modelo]`
+- Fase: completado, pendiente de aprobación del propietario.
+- Agente actual: Claude Code.
+- Modelo actual: Claude Opus 5.5.
 
 ## Trabajo completado
 
-- [ ] `[resultado verificable]`
+- [x] Repo `the-evolution` inicializado (`main`, `develop`, `doc/phase-0-planning`).
+- [x] Plantillas copiadas y adaptadas (AGENTS, PROJECT_BRIEF, CONTEXT, MEMORY, checklists, `.agent-state`).
+- [x] Skill `frontend-design` verificada e instalada en `~/.claude/skills/`.
+- [x] Versiones de dependencias verificadas en npm (sin instalar).
+- [x] Cronología verificada contra fuentes; imágenes y licencias consultadas en las APIs de Commons y Poly Haven.
+- [x] 8 entregables en `docs/` + `PROJECT_BRIEF.md`.
 
 ## Trabajo pendiente
 
-- [ ] `[siguiente tarea concreta]`
+- [ ] Aprobación de Phase 0.
+- [ ] Phase 1 — Foundation & Design System.
 
 ## Archivos afectados
 
 | Archivo | Cambio |
 |---|---|
-| `[ruta]` | `[qué cambió]` |
+| `docs/*.md` | Nuevos (planificación) |
+| `PROJECT_BRIEF.md`, `CONTEXT.md`, `MEMORY.md`, `AGENTS.md`, `README.md` | Adaptados al proyecto |
 
 ## Próxima acción
 
-`[acción concreta, con comando o archivo si aplica]`
+Tras la aprobación: crear `feat/phase-1-foundation` desde `develop` y ejecutar el scaffold (ver `docs/IMPLEMENTATION_ROADMAP.md`).
 
 ## Bloqueos y decisiones pendientes
 
-- `[bloqueo o decisión que requiere aprobación]`
+- Preguntas abiertas en `PROJECT_BRIEF.md` (fecha del video, enlace al portfolio, nombre del repo en GitHub, dominio).
 
 ## Última actualización
 
-- Fecha: `[YYYY-MM-DD]`
-- Actualizado por: `[agente/modelo]`
+- Fecha: 2026-12-16
+- Actualizado por: Claude Code (Claude Opus 5.5)

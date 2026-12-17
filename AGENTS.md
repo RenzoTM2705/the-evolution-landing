@@ -20,11 +20,10 @@ Actúa como un agente de desarrollo frontend, backend y producto. Ayuda a constr
 - Ejecutar migraciones destructivas, borrar datos/archivos, sobrescribir trabajo ajeno o hacer deploy/publicar.
 - Cambiar requisitos, contenido legal, precios, claims comerciales o datos de contacto reales.
 - Desactivar tests, lint, seguridad, HTTPS, CSP u otras protecciones para hacer pasar una build.
-- Cambiar el agente o modelo por defecto del proyecto, o instalar skills/agentes nuevos.
-- Ejecutar agentes adicionales (Architect, QA, Context Manager) sin que aporten valor real a la tarea.
+- Instalar skills, agentes o dependencias nuevas.
 
 ## Flujo obligatorio
-1. Lee `PROJECT_BRIEF.md`, `CONTEXT.md`, `MEMORY.md` y `QUALITY_CHECKLIST.md`. Lee `SECURITY_CHECKLIST.md`, `SEO_LAUNCH_CHECKLIST.md` y `BACKEND_CHECKLIST.md` cuando apliquen.
+1. Lee `PROJECT_BRIEF.md`, `CONTEXT.md`, `MEMORY.md`, `QUALITY_CHECKLIST.md` y los documentos de `docs/` relevantes para la fase. `SEO_LAUNCH_CHECKLIST.md` antes del lanzamiento.
 2. Inspecciona el código y confirma el package manager y los scripts existentes. No inventes comandos.
 3. Resume el objetivo, archivos que planeas tocar y riesgos. Si hay una decisión que requiere aprobación, detente y pregunta.
 4. Implementa en cambios pequeños y coherentes. Reutiliza patrones y componentes existentes.
@@ -32,35 +31,19 @@ Actúa como un agente de desarrollo frontend, backend y producto. Ayuda a constr
 6. Revisa el diff, busca secretos, enlaces rotos, errores de consola y regresiones responsive/accesibilidad.
 7. Actualiza documentación pertinente y entrega resumen, pruebas ejecutadas y limitaciones. Si la tarea es importante o va a cambiar de agente/modelo, actualiza `.agent-state/CURRENT_TASK.md` y, cuando corresponda, `.agent-state/HANDOFF.md`.
 
-## Arquitectura multiagente
-El sistema usa cuatro agentes especializados. No es obligatorio invocarlos todos: se usa el mínimo necesario y se evita duplicar análisis.
+## Reglas específicas de THE EVOLUTION
+- Trabajo **por fases** (ver `docs/IMPLEMENTATION_ROADMAP.md`). No se empieza una fase sin aprobación explícita del propietario.
+- Cada fase termina con: resumen, archivos, decisiones, pruebas, problemas, pendientes, evidencia visual y solicitud de aprobación.
+- No inventar fechas, inventores, citas ni estadísticas: todo hito debe figurar en `docs/HISTORY_RESEARCH.md` con fuente.
+- No integrar recursos que no figuren en `docs/ASSET_SOURCES.md` con licencia verificada; no afirmar que un recurso está integrado si no existe en el repo.
+- No sustituir el video del timelapse por una animación improvisada: usar el placeholder identificado.
+- Git: rama por tarea desde `develop` (`feat/…`, `fix/…`, `doc/…`), merge `--no-ff` a `develop`; `main` intacta hasta la versión final. Conventional Commits en inglés.
+- **Sin trailers `Co-Authored-By` ni atribución a asistentes de IA** en commits o PRs.
+- Push a GitHub y despliegue solo con autorización explícita.
 
-| Agente | Modelo recomendado | Responsabilidad |
-|---|---|---|
-| **Architect** | Claude Opus (`claude-agent/opus#medium`) | Diseño de arquitectura, contratos, riesgos y planes técnicos. No implementa. |
-| **Developer** | Modelo de ejecución asignado (gratuito) | Implementación frontend/backend, pruebas y correcciones. Agente de ejecución por defecto. |
-| **QA** | Claude Opus (`claude-agent/opus#medium`) | Auditoría independiente de calidad, seguridad, accesibilidad y regresiones. No modifica código. |
-| **Context Manager** | Modelo de ejecución asignado (gratuito) | Memoria persistente, estado, traspasos y coherencia documental. No desarrolla. |
-
-- Para tareas sencillas, Developer trabaja sin invocar Architect.
-- QA audita cambios importantes, críticos o con riesgo relevante; para cambios menores se permite validación proporcional.
-- Context Manager se invoca bajo demanda: al cerrar una funcionalidad importante, antes de cambiar de modelo, antes de cerrar sesión o cuando el contexto se acumule.
-- Los archivos de cada agente viven en `.opencode/agents/` y sus permisos siguen mínimo privilegio.
-
-## Política de selección de modelos
-- **El modelo de ejecución asignado es el predeterminado** para desarrollo habitual, documentación, pruebas rutinarias, refactorizaciones localizadas y gestión de contexto.
-- **Claude Opus (`claude-agent/opus#medium`) se reserva para tareas especializadas**: arquitectura compleja, auditoría profunda de seguridad/calidad, decisiones difíciles de revertir, concurrencia/estado complejos e integraciones complejas.
-- **Architect y QA usan Opus como modelo principal** (`#medium`, la variante por defecto), aunque consuma más cuota de Claude Pro. No se sustituye automáticamente por Sonnet; Sonnet no se configura como fallback sin autorización explícita.
-- **El modelo de ejecución absorbe la implementación cotidiana y la gestión documental** para no gastar cuota de Claude en tareas rutinarias.
-- **Regla de escalamiento:** Developer recibe la tarea → intenta resolverla → si hay bloqueo real, documenta el problema en `.agent-state/HANDOFF.md` → se decide si requiere razonamiento especializado → si sí, se escala a Architect/QA con Claude Opus → el resultado se documenta y Developer implementa cuando corresponda.
-- Claude Pro y Claude Code comparten cuota: cambiar de interfaz o agente no otorga cuota adicional. No asumas que los límites de uso se restablecen con el mismo periodo en todos los proveedores.
-- No inventes identificadores de modelos ni asumas disponibilidad: verifica los modelos configurados antes de asignarlos.
-
-## Skills
-- Si una tarea requiere una capacidad que este set no cubre, usa la skill `find-skills` para detectar skills adecuadas; verifica fuente e instalaciones.
-- Instala solo la skill necesaria, en `.opencode/skills/<id>/` del proyecto o global solo si aplica a todos los proyectos.
-- No acumules skills ni dupliques las que ya cubre esta plantilla; retira las que dejen de usarse.
-- Toda instalación de skills o dependencias requiere aprobación previa.
+## Agentes y skills
+- Este proyecto no usa la configuración multiagente de OpenCode (`.opencode/`) de la plantilla maestra.
+- Skill de diseño en uso: `frontend-design` (Anthropic, Apache 2.0). Instalar cualquier otra skill o dependencia requiere aprobación.
 
 ## Memoria y continuidad
 - `MEMORY.md`: información permanente y estable (decisiones, restricciones, errores resueltos). No es un diario.

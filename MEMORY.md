@@ -3,26 +3,35 @@
 > Conserva solo información estable que evite repetir contexto. No es un diario ni un changelog.
 
 ## Decisiones cerradas
-- [Decisión aprobada] — [razón breve].
+- Intro: habitación en Three.js + timelapse en video (`VideoTexture` → pantalla completa) — aprobado el 2026-12-16.
+- Video del timelapse: lo genera el propietario con IA a partir de `docs/INTRO_STORYBOARD.md`; hasta entonces, placeholder identificado.
+- Web bilingüe EN/ES; documentación en español.
+- Plantillas copiadas: set operativo sin `.opencode/` ni checklists de backend/seguridad.
+- Despliegue previsto: Vercel.
+- Audio: recursos CC0/CC BY verificados (o síntesis Web Audio para la estática).
+- Diseño y tipografía guiados por la skill `frontend-design` (Anthropic).
 
 ## Restricciones vigentes
-- [Restricción de cliente, producto, datos o infraestructura].
+- Trabajo por fases con aprobación explícita entre fases.
+- Sin push, deploy ni publicación sin autorización.
+- Sin `Co-Authored-By` ni atribución a asistentes de IA en commits o PRs.
+- Ningún dato histórico sin fuente; ningún recurso sin licencia registrada.
+- Gestor de paquetes: pnpm.
 
 ## Errores resueltos relevantes
-- [Síntoma] — [causa raíz] — [solución / prevención].
+- Britannica devuelve 403 a peticiones automáticas: usar CHM, MacTutor, Nobel, arXiv o comunicados oficiales como fuente verificable.
+- Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
 
 ## Preferencias de colaboración
+- Respuestas en español; commits en inglés (Conventional Commits).
 - Preferir cambios pequeños y explicaciones claras.
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
-- No asumir datos reales, secretos, contenido legal ni servicios contratados.
 
 ## Estado actual
-- Fase: [idea / diseño / desarrollo / QA / lanzamiento / mantenimiento].
-- Hecho: [resumen breve].
-- Próximo: [siguiente paso].
-- Bloqueos: [ninguno o detalle].
+- Fase: Phase 0 completada, pendiente de aprobación.
+- Hecho: repo inicializado, plantillas adaptadas, 8 documentos de planificación.
+- Próximo: Phase 1 — Foundation & Design System (tras aprobación).
+- Bloqueos: ninguno.
 
 ## Mantenimiento
-Eliminar notas obsoletas. Mover decisiones arquitectónicas vigentes a `CONTEXT.md`; registrar cambios temporales en el sistema de issues/PR, no aquí.
-
-El estado vivo (tarea activa, traspasos y auditorías) no se guarda aquí: vive en `.agent-state/CURRENT_TASK.md`, `.agent-state/HANDOFF.md` y `.agent-state/QA_REPORT.md`. No dupliques esa información en este archivo.
+Eliminar notas obsoletas. Mover decisiones arquitectónicas vigentes a `CONTEXT.md`. El estado vivo está en `.agent-state/`.
