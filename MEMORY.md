@@ -20,6 +20,7 @@
 
 ## Errores resueltos relevantes
 - Britannica devuelve 403 a peticiones automáticas: usar CHM, MacTutor, Nobel, arXiv o comunicados oficiales como fuente verificable.
+- El servidor de desarrollo de Vite responde con index.html (200) a archivos públicos inexistentes: para detectar si existe el video se comprueba el content-type `video/*`.
 - Wikimedia Commons contiene imágenes generadas por IA etiquetadas como históricas (p. ej. «Jack Kilby First Integrated Circuit 1958.jpg»): revisar el autor en los metadatos antes de usar una imagen.
 
 ## Preferencias de colaboración
@@ -28,9 +29,10 @@
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 1 completada, pendiente de aprobación.
+- Fase: Phase 2 completada, pendiente de aprobación (Phase 1 aprobada).
 - Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
-- Próximo: Phase 2 — Cinematic Intro (tras aprobación).
+- Hecho en Phase 2: intro cinematográfica (preloader, habitación Three.js con TV CC0, estática por shader, cámara, marcador del timelapse, empalme con el hero), audio sintetizado, Skip/Esc, Replay, sessionStorage, fallback 2D, watchdog.
+- Próximo: Phase 3 — capítulos editoriales (tras aprobación). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
 
 ## Mantenimiento

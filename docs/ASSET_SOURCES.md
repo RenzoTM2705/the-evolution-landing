@@ -35,12 +35,16 @@
 
 | Recurso | URL | Autor | Licencia | Ruta prevista | Estado |
 |---|---|---|---|---|---|
-| Television 01 (TV CRT vintage, ~60 × 47 × 46 cm, 1 918 polígonos) | https://polyhaven.com/a/Television_01 | Gabriel Radić | CC0 ([Poly Haven License](https://polyhaven.com/license)) | `public/models/television_01/` (glTF + texturas 1k/2k, comprimidas con Draco/KTX2) | 🔎 Candidato principal |
+| Television 01 (TV CRT vintage, ~60 × 47 × 46 cm, 1 918 polígonos) | https://polyhaven.com/a/Television_01 | Gabriel Radić | CC0 ([Poly Haven License](https://polyhaven.com/license)) | `public/models/television_01/` (glTF 1k + texturas 1k, 0,53 MB; sin comprimir) | ✅ Integrado (Phase 2) |
 | Television 02 | https://polyhaven.com/a/television_02 | Benny Weimer | CC0 | — | 🔎 Alternativa |
-| Textura de pared (yeso/hormigón), p. ej. `clay_plaster`, `concrete_wall_004` | https://polyhaven.com/textures | Varios (Poly Haven) | CC0 | `public/textures/wall/` | 🔎 Seleccionar en Phase 2 |
-| HDRI interior tenue (iluminación ambiente) | https://polyhaven.com/hdris | Varios | CC0 | `public/hdri/` (≤ 1k, solo para reflejos) | 🔎 Seleccionar en Phase 2 |
+| Clay Plaster (textura de pared: color, normal GL, rugosidad, 1k) | https://polyhaven.com/a/clay_plaster | Amal Kumar | CC0 | `public/textures/wall/` (1,48 MB) | ✅ Integrado (Phase 2) |
+| HDRI interior tenue (iluminación ambiente) | https://polyhaven.com/hdris | Varios | CC0 | — | ⛔ Descartado en Phase 2: la luz es una direccional tenue + la luz de la pantalla |
 
 Nota de dirección: el brief pide una TV «instalada en la pared». Television 01 es un televisor de sobremesa; se montará sobre una **ménsula de pared** modelada con geometría primitiva (sin recurso externo). Si se prefiere un aparato montado de fábrica, se buscará alternativa CC0/CC BY en Sketchfab y se registrará aquí.
+
+## 2b. Sonido de la intro (Phase 2)
+
+Todos los sonidos de la intro (tono de habitación, zumbido y pitido del CRT, estática, clic de encendido y barrido al atravesar la pantalla) se **sintetizan en el navegador con Web Audio** (`src/audio/AudioController.ts`). No hay archivos de audio externos ni licencias de terceros. Se podrán sustituir por grabaciones CC0/CC BY en Phase 5 si se registran aquí.
 
 ## 3. Imágenes históricas (Wikimedia Commons)
 

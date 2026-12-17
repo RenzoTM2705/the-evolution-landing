@@ -1,14 +1,19 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { setupEraTransitions } from '../animation/eraTransitions'
 import { useGSAP } from '../animation/gsap'
 import { CHAPTERS } from '../data/chapters'
 import { ChapterSection } from '../features/chapters/ChapterSection'
 import { Closing } from '../features/chapters/Closing'
 import { Hero } from '../features/hero/Hero'
+import { isIntroActive } from '../features/intro/introMachine'
 import { NavBar } from '../features/navigation/NavBar'
 import { TimelineRail } from '../features/navigation/TimelineRail'
 import { useActiveChapter } from '../features/navigation/useActiveChapter'
 import { useLocale } from '../i18n/useLocale'
+import { useIntro } from './providers/introContext'
+
+// Three.js and the intro load in their own chunk, only when the intro plays.
+const IntroSequence = lazy(() => import('../features/intro/IntroSequence').then((m) => ({ default: m.IntroSequence })))
 
 /** Main editorial experience: hero, six chapters and closing. */
 export function Experience() {
@@ -16,6 +21,8 @@ export function Experience() {
   const mainRef = useRef<HTMLElement>(null)
   const activeId = useActiveChapter(mainRef)
   const activeChapter = CHAPTERS.find((c) => c.id === activeId)
+  const intro = useIntro()
+  const introActive = isIntroActive(intro.state)
 
   useGSAP(
     () => {
@@ -28,6 +35,13 @@ export function Experience() {
 
   return (
     <>
+      {introActive && (
+        <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-[80] bg-black" />}>
+          <IntroSequence key={intro.run} />
+        </Suspense>
+      )}
+      {/* The page stays mounted behind the intro but is hidden from assistive tech and focus. */}
+      <div inert={introActive} className="contents">
       <a
         href="#main"
         className="nav-control fixed top-2 left-2 z-[70] -translate-y-24 bg-bg text-ink focus:translate-y-0"
@@ -53,6 +67,7 @@ export function Experience() {
       <p aria-live="polite" className="sr-only">
         {activeChapter ? t.announceChapter(activeChapter.title) : ''}
       </p>
+      </div>
     </>
   )
 }

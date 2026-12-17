@@ -5,7 +5,7 @@
 
 Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (habitación oscura, TV analógica, timelapse) da paso a una landing editorial de seis capítulos, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.
 
-> **Estado:** Phase 1 — Foundation & Design System completada (pendiente de aprobación). La intro cinematográfica llega en Phase 2.
+> **Estado:** Phase 2 — Cinematic Intro completada (pendiente de aprobación). El video definitivo del timelapse está pendiente; se muestra un marcador identificado.
 
 ## Documentación
 

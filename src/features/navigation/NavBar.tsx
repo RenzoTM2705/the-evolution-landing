@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useScroll } from '../../app/providers/scrollContext'
+import { useIntro } from '../../app/providers/introContext'
 import { useSound } from '../../app/providers/soundContext'
 import { ToggleButton } from '../../components/ToggleButton'
 import { CHAPTERS } from '../../data/chapters'
@@ -20,6 +21,7 @@ export function NavBar({ activeId }: Props) {
   const { t, locale, setLocale, pick } = useLocale()
   const { scrollToId } = useScroll()
   const sound = useSound()
+  const intro = useIntro()
   const [indexOpen, setIndexOpen] = useState(false)
   const indexId = useId()
   const timelineButton = useRef<HTMLButtonElement>(null)
@@ -46,14 +48,18 @@ export function NavBar({ activeId }: Props) {
       <li>
         <ToggleButton pressed={sound.enabled} onClick={sound.toggle}>
           {sound.enabled ? t.nav.soundOn : t.nav.soundOff}
-          <span className="sr-only">. {t.nav.soundHint}</span>
         </ToggleButton>
       </li>
       <li>
-        {/* Placeholder until Phase 2: visible, labelled, not interactive. */}
-        <button type="button" className="nav-control" aria-disabled="true">
+        <button
+          type="button"
+          className="nav-control"
+          onClick={() => {
+            setIndexOpen(false)
+            intro.dispatch({ type: 'REPLAY' })
+          }}
+        >
           {t.nav.replay}
-          <span className="sr-only">. {t.nav.replayHint}</span>
         </button>
       </li>
       <li>
