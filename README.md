@@ -1,0 +1,28 @@
+# THE EVOLUTION
+
+*An immersive editorial journey through the evolution of technology.*
+*The story of how we got here, and what comes next.*
+
+Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (habitación oscura, TV analógica, timelapse) da paso a una landing editorial de seis capítulos, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.
+
+> **Estado:** Phase 0 — Discovery & Planning. Todavía no hay código de aplicación.
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | Alcance, requisitos y preguntas abiertas |
+| [CONTEXT.md](CONTEXT.md) | Arquitectura resumida y decisiones |
+| [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) | Stack, estructura, estados, carga y rendimiento |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Dirección artística, tipografía y paletas |
+| [docs/ANIMATION_PLAN.md](docs/ANIMATION_PLAN.md) | Coreografía y reglas de animación |
+| [docs/INTRO_STORYBOARD.md](docs/INTRO_STORYBOARD.md) | Storyboard y especificaciones del video |
+| [docs/HISTORY_RESEARCH.md](docs/HISTORY_RESEARCH.md) | Cronología con fuentes |
+| [docs/ASSET_SOURCES.md](docs/ASSET_SOURCES.md) | Recursos y licencias |
+| [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md) | Fases, criterios y riesgos |
+| [AGENTS.md](AGENTS.md) | Reglas de trabajo para agentes |
+
+## Stack previsto
+React 19 · Vite 8 · TypeScript 7 · Tailwind CSS 4 · GSAP 3 + ScrollTrigger · Lenis · Three.js · pnpm.
+
+Las instrucciones de instalación y ejecución se añadirán en Phase 1.
