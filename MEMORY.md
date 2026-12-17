@@ -28,9 +28,9 @@
 - Antes de decisiones irreversibles o fuera del alcance, pedir confirmación.
 
 ## Estado actual
-- Fase: Phase 0 completada, pendiente de aprobación.
-- Hecho: repo inicializado, plantillas adaptadas, 8 documentos de planificación.
-- Próximo: Phase 1 — Foundation & Design System (tras aprobación).
+- Fase: Phase 1 completada, pendiente de aprobación.
+- Hecho: base React/Vite/TS, Tailwind v4 con tokens por era, fuentes, i18n EN/ES, GSAP + Lenis, menú, timeline, hero y esqueleto de los 6 capítulos con transición cromática.
+- Próximo: Phase 2 — Cinematic Intro (tras aprobación).
 - Bloqueos: ninguno.
 
 ## Mantenimiento

@@ -5,7 +5,7 @@
 
 Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (habitación oscura, TV analógica, timelapse) da paso a una landing editorial de seis capítulos, desde los primeros instrumentos de cálculo hasta la inteligencia artificial.
 
-> **Estado:** Phase 0 — Discovery & Planning. Todavía no hay código de aplicación.
+> **Estado:** Phase 1 — Foundation & Design System completada (pendiente de aprobación). La intro cinematográfica llega en Phase 2.
 
 ## Documentación
 
@@ -25,4 +25,29 @@ Experiencia web cinematográfica y bilingüe (EN/ES): una intro audiovisual (hab
 ## Stack previsto
 React 19 · Vite 8 · TypeScript 7 · Tailwind CSS 4 · GSAP 3 + ScrollTrigger · Lenis · Three.js · pnpm.
 
-Las instrucciones de instalación y ejecución se añadirán en Phase 1.
+## Instalación y ejecución
+
+Requisitos: Node 22+ y pnpm 11.
+
+```powershell
+pnpm install
+pnpm dev          # servidor de desarrollo (http://localhost:5173)
+pnpm typecheck    # TypeScript
+pnpm lint         # oxlint
+pnpm build        # build de producción en dist/
+pnpm preview      # sirve dist/
+```
+
+## Estructura
+
+```text
+src/
+  app/            # shell, Experience y providers (scroll/Lenis, sonido)
+  features/       # hero, capítulos, navegación (menú, timeline)
+  components/     # ChapterHeading, ArchiveFigure, ToggleButton
+  animation/      # registro de GSAP y transición cromática por era
+  data/           # eras, capítulos e hitos (contenido tipado EN/ES)
+  i18n/           # diccionarios EN/ES y contexto de idioma
+  a11y/           # utilidades de accesibilidad
+  styles/         # tokens Tailwind v4 (@theme, @property) y efectos
+```
