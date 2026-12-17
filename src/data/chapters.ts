@@ -19,7 +19,7 @@ export const CHAPTERS: readonly Chapter[] = [
     id: 'origin',
     number: 1,
     title: 'The Origin',
-    period: { en: 'c. 1800 BCE – 1936', es: 'c. 1800 a. C. – 1936' },
+    period: { en: 'Antiquity – 1936', es: 'Antigüedad – 1936' },
     intro: {
       en: 'Before machines, there were symbols and tools: a place-value system in base 60, the abacus, the zero. Then came gears that could add, cards that could instruct a loom, and an engine that was designed to be programmed.',
       es: 'Antes de las máquinas hubo símbolos y herramientas: un sistema posicional en base 60, el ábaco, el cero. Después llegaron engranajes que sumaban, tarjetas que daban instrucciones a un telar y una máquina diseñada para ser programada.',
@@ -49,7 +49,7 @@ export const CHAPTERS: readonly Chapter[] = [
     id: 'connected',
     number: 4,
     title: 'The Connected World',
-    period: { en: '1973 – 2019', es: '1973 – 2019' },
+    period: { en: '1973 – 2020', es: '1973 – 2020' },
     intro: {
       en: 'The phone left the wall, then became a computer. Wireless networks, social platforms and the cloud made being connected the default state of everyday life.',
       es: 'El teléfono se separó de la pared y después se convirtió en un computador. Las redes inalámbricas, las plataformas sociales y la nube hicieron de la conexión el estado normal de la vida cotidiana.',

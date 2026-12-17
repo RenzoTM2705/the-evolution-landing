@@ -33,9 +33,12 @@ const en = {
   },
   chapter: 'Chapter',
   source: 'Source',
-  imagePending: 'Image pending',
+  sources: 'Sources',
+  image: 'Image',
+  chronology: (chapter: string) => `${chapter}: chronology`,
+  creditsTitle: 'Credits',
   closing: 'The evolution never ends.',
-  credits: '3D television: “Television 01” by Gabriel Radić. Wall texture: “Clay Plaster” by Amal Kumar. Both from Poly Haven, CC0. Intro sounds are synthesised in the browser. Further credits will be listed as assets are added.',
+  credits: '3D television: “Television 01” by Gabriel Radić. Wall texture: “Clay Plaster” by Amal Kumar. Both from Poly Haven, CC0. Intro sounds are synthesised in the browser. Archive images are public domain or CC0, from Wikimedia Commons.',
   announceChapter: (title: string) => `Chapter: ${title}`,
 }
 
@@ -74,9 +77,12 @@ const es: Dictionary = {
   },
   chapter: 'Capítulo',
   source: 'Fuente',
-  imagePending: 'Imagen pendiente',
+  sources: 'Fuentes',
+  image: 'Imagen',
+  chronology: (chapter: string) => `${chapter}: cronología`,
+  creditsTitle: 'Créditos',
   closing: 'La evolución nunca termina.',
-  credits: 'Televisor 3D: «Television 01» de Gabriel Radić. Textura de pared: «Clay Plaster» de Amal Kumar. Ambos de Poly Haven, CC0. Los sonidos de la intro se sintetizan en el navegador. Se añadirán más créditos a medida que se integren recursos.',
+  credits: 'Televisor 3D: «Television 01» de Gabriel Radić. Textura de pared: «Clay Plaster» de Amal Kumar. Ambos de Poly Haven, CC0. Los sonidos de la intro se sintetizan en el navegador. Las imágenes de archivo son de dominio público o CC0, de Wikimedia Commons.',
   announceChapter: (title: string) => `Capítulo: ${title}`,
 }
 

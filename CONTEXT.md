@@ -61,6 +61,10 @@ Ninguna. Sitio estático sin secretos.
 | Sonidos de la intro sintetizados con Web Audio | Sin archivos ni licencias; se activan solo tras un gesto | 2026-12-16, Phase 2 |
 | Fallback 2D (estática en canvas) sin WebGL; preloader con timeout de 8 s | La intro siempre se completa aunque falle el 3D o la red | 2026-12-16, Phase 2 |
 | Con `prefers-reduced-motion` la intro no se reproduce automáticamente | Evita el movimiento de cámara; Replay sigue disponible a petición | 2026-12-16, Phase 2 |
+| Solo imágenes de dominio público o CC0 | Decisión del propietario para evitar riesgos de copyright; sin obligaciones de atribución ni share-alike | 2026-12-17, Phase 3 |
+| Imágenes en `src/assets` con `import.meta.glob` y `srcset` AVIF/WebP | Hash en el nombre (caché larga) y anchos reales en el nombre del archivo | 2026-12-17, Phase 3 |
+| Fechas no confirmadas como periodos («Antigüedad», «Siglo IX»…) | No inventar años; mantener el hito si el hecho está verificado | 2026-12-17, Phase 3 |
+| Hitos destacados (`featured`) como piezas grandes; el resto agrupado en cronologías `<ol>` | Ritmo editorial sin tarjetas; la cronología es una secuencia real | 2026-12-17, Phase 3 |
 
 ## Requisitos no funcionales
 - Responsive: móvil, tablet y escritorio, con variantes de animación por `gsap.matchMedia`.
