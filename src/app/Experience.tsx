@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, memo, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { setupChapterMotion } from '../animation/chapterMotion'
 import { setupEraTransitions } from '../animation/eraTransitions'
 import { gsap, ScrollTrigger, useScrollMotion } from '../animation/gsap'
@@ -17,6 +17,25 @@ import { useIntro } from './providers/introContext'
 
 // Three.js and the intro load in their own chunk, only when the intro plays.
 const IntroSequence = lazy(() => import('../features/intro/IntroSequence').then((m) => ({ default: m.IntroSequence })))
+
+/**
+ * The story itself (hero and chapters). Memoised: intro states and the active
+ * chapter change often and must not re-render the whole page (the hand-over from
+ * the intro to the page would stall). Its parts read locale and intro from context.
+ */
+const Story = memo(function Story() {
+  return (
+    <>
+      <Hero />
+      <div id="chapters">
+        {CHAPTERS.map((chapter) => (
+          <ChapterSection key={chapter.id} chapter={chapter} />
+        ))}
+      </div>
+    </>
+  )
+})
+const ClosingSection = memo(Closing)
 
 /** Main editorial experience: hero, six chapters and closing. */
 export function Experience() {
@@ -101,14 +120,9 @@ export function Experience() {
       <TimelineRail activeId={activeId} />
 
       <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
-        <Hero />
-        <div id="chapters">
-          {CHAPTERS.map((chapter) => (
-            <ChapterSection key={chapter.id} chapter={chapter} />
-          ))}
-        </div>
+        <Story />
       </main>
-      <Closing />
+      <ClosingSection />
 
       <div aria-hidden="true" className="film-grain-frame">
         <div className="film-grain" />
