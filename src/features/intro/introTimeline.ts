@@ -13,6 +13,8 @@ export interface IntroLayers {
   ending: HTMLElement
   /** Horizon line of the last frame, moved from the video's height to the hero's. */
   horizon: HTMLElement
+  /** Called once the timelapse covers the screen: the stage behind it is no longer seen. */
+  onStageHidden?: () => void
 }
 
 /** Length of the timelapse when the video's metadata is not known (or there is no video). */
@@ -25,7 +27,7 @@ const FALLBACK_TIMELAPSE_SECONDS = 6
  */
 export function buildIntroTimeline(params: IntroParams | null, layers: IntroLayers, onComplete: () => void) {
   const tl = gsap.timeline({ onComplete })
-  const { stage, flash, timelapse, video, videoSeconds, ending, horizon } = layers
+  const { stage, flash, timelapse, video, videoSeconds, ending, horizon, onStageHidden } = layers
   const timelapseSeconds = video && videoSeconds ? videoSeconds : FALLBACK_TIMELAPSE_SECONDS
 
   gsap.set([flash, timelapse, ending], { autoAlpha: 0 })
@@ -34,11 +36,11 @@ export function buildIntroTimeline(params: IntroParams | null, layers: IntroLaye
   let throughScreenAt: number
 
   if (params) {
-    // 0 – 1.2 s: black. 1.2 – 4 s: the dark room appears.
-    tl.call(() => AudioController.setLayer('room', 0.5, 2), [], 1.2)
-    tl.to(params, { reveal: 1, duration: 2.8, ease: 'power2.inOut' }, 1.2)
+    // 0 – 0.3 s: black. 0.3 – 2 s: the dark room appears.
+    tl.call(() => AudioController.setLayer('room', 0.5, 1.5), [], 0.3)
+    tl.to(params, { reveal: 1, duration: 1.7, ease: 'power2.inOut' }, 0.3)
 
-    // 4 s: the TV switches on (click, hum, static).
+    // 2 s: the TV switches on (click, hum, static).
     tl.call(
       () => {
         AudioController.click()
@@ -46,15 +48,15 @@ export function buildIntroTimeline(params: IntroParams | null, layers: IntroLaye
         AudioController.setLayer('static', 0.35, 0.4)
       },
       [],
-      4,
+      2,
     )
-    tl.to(params, { power: 1, duration: 0.7, ease: 'power2.out' }, 4)
-    tl.to(params, { intensity: 1, duration: 0.6, ease: 'power1.out' }, 4.1)
+    tl.to(params, { power: 1, duration: 0.6, ease: 'power2.out' }, 2)
+    tl.to(params, { intensity: 1, duration: 0.5, ease: 'power1.out' }, 2.1)
 
-    // 6.4 – 10 s: the camera approaches the screen.
-    tl.call(() => AudioController.setLayer('static', 0.7, 3), [], 6.5)
-    tl.to(params, { travel: 1, duration: 3.6, ease: 'expo.inOut' }, 6.4)
-    throughScreenAt = 9.9
+    // 3.4 – 6.4 s: the camera approaches the screen.
+    tl.call(() => AudioController.setLayer('static', 0.7, 2.5), [], 3.4)
+    tl.to(params, { travel: 1, duration: 3, ease: 'expo.inOut' }, 3.4)
+    throughScreenAt = 6.3
   } else {
     // Fallback: static fills a centred "screen", then expands.
     gsap.set(stage, { autoAlpha: 0, scale: 0.6 })
@@ -90,6 +92,8 @@ export function buildIntroTimeline(params: IntroParams | null, layers: IntroLaye
     t0 + 0.25,
   )
   tl.to(flash, { autoAlpha: 0, duration: 0.45, ease: 'power2.out' }, t0 + 0.3)
+  // Stop drawing the room behind the video (it would keep the GPU busy for the whole timelapse).
+  if (onStageHidden) tl.call(onStageHidden, [], t0 + 0.8)
 
   // The video ends on a horizon of light at mid-height. The last frame dissolves into the
   // same line drawn in HTML, which then settles at the hero's horizon (top 78%).

@@ -65,6 +65,8 @@
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Locking scroll during the intro must not change the page width (see ScrollProvider). */
+    scrollbar-gutter: stable;
   }
 
   body {

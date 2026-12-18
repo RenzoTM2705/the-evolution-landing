@@ -34,7 +34,7 @@ export function IntroSequence() {
   const flashRef = useRef<HTMLDivElement>(null)
   const timelapseRef = useRef<HTMLDivElement>(null)
   const horizonRef = useRef<HTMLDivElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const videoSlotRef = useRef<HTMLDivElement>(null)
   const endingRef = useRef<HTMLDivElement>(null)
   const skipRef = useRef<HTMLButtonElement>(null)
 
@@ -63,6 +63,14 @@ export function IntroSequence() {
     }
   }, [state, quality, dispatch])
 
+  // The preloaded video element (already buffering) is moved into the timelapse layer.
+  const preloaded = assets?.video?.element ?? null
+  useEffect(() => {
+    const slot = videoSlotRef.current
+    if (!preloaded || !slot) return
+    return mountVideo(slot, preloaded, () => dispatch({ type: 'FATAL_ERROR' }))
+  }, [preloaded, dispatch])
+
   // 2. Play: build the scene (3D or fallback) and the master timeline.
   useEffect(() => {
     if (state !== 'INTRO_PLAYING') return
@@ -70,7 +78,7 @@ export function IntroSequence() {
     const timelapse = timelapseRef.current!
     const ending = endingRef.current!
     const horizon = horizonRef.current!
-    const video = videoRef.current
+    const video = preloaded
     let scene: IntroScene | null = null
 
     try {
@@ -86,7 +94,20 @@ export function IntroSequence() {
     }
 
     const stage = (scene ? canvasRef.current : fallbackRef.current)!
-    const tl = buildIntroTimeline(scene?.params ?? null, { stage, flash, timelapse, video, videoSeconds: assets?.video?.seconds ?? null, ending, horizon }, () =>
+    const tl = buildIntroTimeline(scene?.params ?? null, {
+        stage,
+        flash,
+        timelapse,
+        video,
+        videoSeconds: assets?.video?.seconds ?? null,
+        ending,
+        horizon,
+        // Release the WebGL room as soon as the video hides it, not at the hand-over to the page.
+        onStageHidden: () => {
+          scene?.dispose()
+          scene = null
+        },
+      }, () =>
       dispatch({ type: 'SEQUENCE_END' }),
     )
     if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__intro = { tl, params: scene?.params }
@@ -97,7 +118,7 @@ export function IntroSequence() {
       video?.pause()
       AudioController.silenceLayers(0.4)
     }
-  }, [state, use3D, assets, quality, dispatch])
+  }, [state, use3D, assets, quality, dispatch, preloaded])
 
   // 3. Completed or skipped: dissolve the overlay into the hero, then hand over.
   useEffect(() => {
@@ -147,16 +168,7 @@ export function IntroSequence() {
       {/* Timelapse: final video if present, otherwise an identified placeholder. */}
       <div ref={timelapseRef} className="invisible absolute inset-0 opacity-0">
         {video ? (
-          <video
-            ref={videoRef}
-            className="h-full w-full object-cover"
-            src={video.src}
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            onError={() => dispatch({ type: 'FATAL_ERROR' })}
-          />
+          <div ref={videoSlotRef} className="h-full w-full" />
         ) : (
           <div className="relative grid h-full place-items-center">
             <StaticNoise className="absolute inset-0" opacity={0.08} />
@@ -214,4 +226,17 @@ export function IntroSequence() {
       </div>
     </div>
   )
+}
+
+/** Shows a video element created outside React (the preloader's) inside `slot`. Returns the cleanup. */
+function mountVideo(slot: HTMLElement, video: HTMLVideoElement, onError: () => void): () => void {
+  video.className = 'h-full w-full object-cover'
+  video.setAttribute('aria-hidden', 'true')
+  video.addEventListener('error', onError)
+  slot.append(video)
+  return () => {
+    video.removeEventListener('error', onError)
+    video.pause()
+    video.remove()
+  }
 }

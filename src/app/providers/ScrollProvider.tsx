@@ -45,10 +45,14 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0)
     lenisRef.current?.scrollTo(0, { immediate: true, force: true })
     lenisRef.current?.stop()
+    const width = root.clientWidth
     root.style.overflow = 'hidden'
     return () => {
       root.style.overflow = ''
-      ScrollTrigger.refresh()
+      // The scrollbar gutter is reserved, so the layout is the same as when the triggers
+      // were measured. A full refresh here would stall the hand-over from the intro;
+      // it is only needed where the gutter is not supported and the width changed.
+      if (root.clientWidth !== width) ScrollTrigger.refresh()
     }
   }, [locked, reduced])
 

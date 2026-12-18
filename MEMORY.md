@@ -43,7 +43,8 @@
 - Hecho en Phase 4: un momento orquestado por capítulo (cronología horizontal, ensamblaje de componentes, monitor CRT, red conectada, NeuralField WebGL, cierre con Replay), ejes tipográficos con scroll, revelado de imágenes y salida del hero. 44 ScrollTriggers en escritorio, estables tras Replay y cambio de idioma.
 - Hecho en Phase 5: suite Playwright en 5 perfiles (`pnpm run test:e2e`), axe sin violaciones WCAG A/AA, LCP 1,6–1,7 s (CPU 4× + 4G), CLS 0, JS inicial 145 kB gzip, cambio de idioma 16 ms.
 - Hecho en Phase 6: metadatos y OG, robots/sitemap en build, 404 propia, `vercel.json` con CSP/HSTS/caché (replicado en `vite preview`), CI de GitHub.
-- Timelapse integrado: duración leída al precargar; horizonte HTML que baja del 50 % al 78 %.
+- Timelapse integrado: duración leída al precargar; el `<video>` precargado es el que se muestra; horizonte HTML que baja del 50 % al 78 %.
+- `scrollbar-gutter: stable` en html: bloquear el scroll no cambia el ancho, así que desbloquearlo no exige `ScrollTrigger.refresh()` (bloqueaba ~140 ms con CPU 4×).
 - Repositorio aprobado: `the-evolution-landing` (público, cuenta del propietario).
 - Publicado: GitHub `RenzoTM2705/the-evolution-landing` y https://the-evolution-landing.vercel.app (push a `main` despliega). Pendiente externo: video del timelapse del propietario en `public/media/intro/timelapse-1080p.{webm,mp4}`.
 - Bloqueos: ninguno.
