@@ -115,3 +115,10 @@ stateDiagram-v2
 - Codificado sin audio: WebM VP9 (CRF 34, 2 pasadas) y MP4 H.264 (CRF 23, `faststart`).
 - La duración se lee de los metadatos al precargar; la línea de tiempo se adapta a ella (intro total ≈ 22 s; *watchdog* subido a 32 s).
 - El último fotograma tiene el horizonte a media altura: una línea HTML idéntica lo sustituye por fundido y desciende hasta el horizonte del hero (78 %).
+
+## 9. Ajustes de ritmo y rendimiento (2026-12-17)
+
+- Entrada más corta: negro 0–0,3 s, habitación 0,3–2 s, TV encendida a los 2 s, acercamiento 3,4–6,4 s, paso por la pantalla a los 6,3 s. El video empieza a los ~6,5 s (antes 10,1 s); intro total ≈ 18,4 s.
+- El video se descarga entero durante el preloader y la habitación (el mismo elemento `<video>` que se precarga es el que se muestra).
+- La escena WebGL se libera en cuanto el video la cubre (antes seguía dibujándose detrás durante los 10 s del timelapse).
+- Paso a la página: `scrollbar-gutter: stable` evita el `ScrollTrigger.refresh()` completo al desbloquear el scroll, y la historia está memorizada para que los cambios de estado de la intro no la vuelvan a renderizar. Tareas largas en el paso (CPU 4×): 71 + 198 ms → 62 ms.

@@ -17,8 +17,11 @@ export const TIMELAPSE_SOURCES = [
 export interface IntroAssets {
   tv: Group | null
   wall: { map: Texture; normal: Texture; rough: Texture } | null
-  /** Playable timelapse and its length in seconds, or null when the video is missing. */
-  video: { src: string; seconds: number } | null
+  /**
+   * Playable timelapse, its length in seconds and the element that preloads it
+   * (already buffering; the intro shows this same element), or null when missing.
+   */
+  video: { src: string; seconds: number; element: HTMLVideoElement } | null
 }
 
 /**
@@ -33,7 +36,12 @@ async function probeVideo(): Promise<IntroAssets['video']> {
       const res = await fetch(source.src, { method: 'HEAD' })
       if (!res.ok || !res.headers.get('content-type')?.startsWith('video/')) continue
       const seconds = await readDuration(probe, source.src)
-      if (seconds) return { src: source.src, seconds }
+      if (seconds) {
+        // Keep downloading the whole video while the room plays: no black frames when it starts.
+        probe.preload = 'auto'
+        probe.load()
+        return { src: source.src, seconds, element: probe }
+      }
     } catch {
       // Network error: try the next source.
     }
@@ -52,6 +60,7 @@ function readDuration(video: HTMLVideoElement, src: string): Promise<number | nu
     const timer = window.setTimeout(() => done(null), 5000)
     video.preload = 'metadata'
     video.muted = true
+    video.playsInline = true
     video.onloadedmetadata = () => done(Number.isFinite(video.duration) && video.duration > 0 ? video.duration : null)
     video.onerror = () => done(null)
     video.src = src

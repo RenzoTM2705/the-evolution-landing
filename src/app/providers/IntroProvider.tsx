@@ -3,7 +3,7 @@ import { INTRO_PLAYED_KEY, initialIntroModel, introReducer } from '../../feature
 import { IntroContext } from './introContext'
 
 /** Hard limit: the visitor is never kept in the intro longer than this. */
-// The full intro lasts ~22 s (10 s room + 10 s timelapse + ending): leave a margin.
+// The full intro lasts ~19 s (6.5 s room + 10 s timelapse + ending): leave a margin.
 const WATCHDOG_MS = 32_000
 
 function readPlayed(): boolean {
